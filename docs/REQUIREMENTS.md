@@ -1,0 +1,40 @@
+# Requirements
+
+Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) and *Complete Development Instructions for Claude*. Where they differ, the instructions take precedence unless noted.
+
+## Feature checklist
+
+| Module | Phase | Status |
+|---|---|---|
+| Home and navigation | 1 | Complete (simulator verified) |
+| Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Not started |
+| Salah Tasbeeh 33/33/33 | 3 | Not started |
+| Haptic system and settings | 4 | Not started |
+| Dhikr Library | 5 | Not started |
+| Statistics and history | 6 | Not started |
+| Goals and streaks | 7 | Not started |
+| UI/UX refinement | 8 | Not started |
+| Hardening and compatibility | 9 | Not started |
+| Release | 10 | Not started |
+
+## Approved decisions (Phase 0)
+
+- **D1 — Restart/reset vs statistics:** Undo removes a count from statistics. Restart stage, restart session and counter reset change position only; repetitions already recited stay in statistics.
+- **D2 — Midnight:** Each count belongs to the local date on which it was pressed. Sessions store per-day buckets; undo always reverses the most recent bucket.
+- **D3 — One active session:** Only one session is active at a time. Opening another counter prompts *Resume* or *Save & start new*.
+- **D4 — Retention:** Full session records for 60 days, then compacted into daily aggregates kept at least 24 months (one storage key per month). Aggregates are authoritative for compacted periods. History shows sessions for 60 days, summaries beyond.
+- **D5 — Durability:** The active-session record (small, separate key) is written on every accepted count, so a crash cannot lose a count. Battery impact measured in Phase 9.
+- **D6 — Custom Dhikr (v1):** A named counter with a target, configured through Garmin Connect app settings, with on-watch fallback names. Core use stays fully offline.
+
+## Corrections to the PDF specification
+
+- **Undo across stages (§4.1):** Undoing at 0/33 immediately after a transition (i.e. undoing the 33rd count) returns to the previous stage at 32/33.
+- **Button mapping (§9.3):** LIGHT is not available to apps; MENU is a long press of UP.
+- **Phases:** The 11-phase plan (0–10) in the instructions replaces the PDF's 8 phases.
+- **Salah goal default:** 1 session (instructions), not 5.
+- **Haptic events:** In Salah mode "33 completed" and "stage completed" are one event (STAGE_COMPLETE); Quick Count uses TARGET_REACHED.
+- **Monthly statistics:** Union of both documents; weeks crossing a month boundary are clipped to the month.
+
+## Religious content
+
+All Arabic text, transliterations and meanings must be checked against reliable references by a qualified reviewer before release. No reward claims or hadith attributions are added.

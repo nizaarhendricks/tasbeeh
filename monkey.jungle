@@ -1,0 +1,5 @@
+project.manifest = manifest.xml
+
+# Unit tests live in tests/. Functions annotated (:test) are only compiled
+# into test builds (monkeyc -t), so they never ship in the release package.
+base.sourcePath = source;tests

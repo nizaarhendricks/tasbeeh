@@ -1,0 +1,15 @@
+<strings>
+    <string id="AppName">Tasbeeh</string>
+
+    <string id="MenuQuickCount">Quick Count</string>
+    <string id="MenuSalah">Salah Tasbeeh</string>
+    <string id="MenuLibrary">Dhikr Library</string>
+    <string id="MenuStatistics">Statistics</string>
+    <string id="MenuGoals">Goals</string>
+    <string id="MenuHistory">History</string>
+    <string id="MenuSettings">Settings</string>
+
+    <!-- Development scaffolding only: shown for modules not yet built. Removed by Phase 8. -->
+    <string id="PendingMessage">Coming in Phase $1$</string>
+    <string id="BackHint">BACK to return</string>
+</strings>
