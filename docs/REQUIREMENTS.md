@@ -9,7 +9,7 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 | Home and navigation | 1 | Complete (simulator verified) |
 | Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Complete (simulator verified) |
 | Salah Tasbeeh 33/33/33 | 3 | Complete (simulator verified) |
-| Haptic system and settings | 4 | Not started |
+| Haptic system and settings | 4 | Complete (physically verified) |
 | Dhikr Library | 5 | Not started |
 | Statistics and history | 6 | Not started |
 | Goals and streaks | 7 | Not started |
@@ -29,6 +29,10 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 - **D7 — Changing the target (added during Phase 2 testing):** Choosing a different target starts a fresh count at 0. The counts so far are saved first as a completed record (D1), so they still appear in statistics. Choosing the current target again changes nothing.
 
 - **D9 — Stage change on screen (Phase 3 testing):** No "stage complete" message. A finished stage is shown by the pill switching to the next phrase and the stage dot filling in; Phase 4 adds the stage vibration. This meets the specification's "subtle visual state".
+
+- **D10 — Haptic controls (Phase 4):** The four profiles replace the PDF's separate on/off switches (count, milestone, completion, goal); Silent is the master off. Event table: "33 completed" and "phrase transition" are one event (STAGE_COMPLETE), Quick Count's target uses the same long pulse; "goal reached" arrives with goals in Phase 7. Intensity is not offered because the hardware may ignore it.
+
+- **D11 — DOWN also counts (Phase 4 testing):** On both counters DOWN counts exactly like START, so daily presses can be shared between two buttons and spread wear. It is handled as the DOWN key, not "next page", so swipes on touchscreen watches never count. The statistics shortcut planned for DOWN moves to the counter menu (Phase 6).
 
 ## Corrections to the PDF specification
 

@@ -47,6 +47,31 @@
     <string id="ConflictResume">Resume</string>
     <string id="ConflictNew">Save, start new</string>
 
+    <!-- Settings -->
+    <string id="SettingVibration">Vibration</string>
+    <string id="SettingMilestones">Milestones</string>
+    <string id="SettingPreview">Preview vibration</string>
+    <string id="SettingAbout">About</string>
+    <string id="AboutVersion">Version $1$</string>
+    <string id="ProfileSilent">Silent</string>
+    <string id="ProfileSubtle">Subtle</string>
+    <string id="ProfileBalanced">Balanced</string>
+    <string id="ProfileFull">Full</string>
+    <string id="ProfileSilentInfo">No vibration</string>
+    <string id="ProfileSubtleInfo">Completions only</string>
+    <string id="ProfileBalancedInfo">Each count and completions</string>
+    <string id="ProfileFullInfo">Also milestones</string>
+    <string id="MilestoneOff">Off</string>
+    <string id="MilestoneEvery">Every $1$</string>
+    <string id="NotSavedLabel">Not saved</string>
+    <string id="PreviewCount">Count</string>
+    <string id="PreviewMilestone">Milestone</string>
+    <string id="PreviewStage">Stage or target complete</string>
+    <string id="PreviewSession">Tasbeeh complete</string>
+    <string id="PreviewUndo">Undo</string>
+    <string id="PreviewError">Press not counted</string>
+    <string id="PreviewResumed">Resumed</string>
+
     <!-- Custom target -->
     <string id="CustomTargetTitle">Custom target</string>
     <string id="CustomTargetHint">UP/DOWN change, START next</string>

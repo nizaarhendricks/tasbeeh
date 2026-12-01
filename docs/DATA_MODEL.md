@@ -18,7 +18,8 @@ Schema version **1** (Phase 2; Phase 3 added optional fields `po` and `ph`, read
 | `active` | The single active session (D3), as a session dictionary | 1 |
 | `s<YYYYMM>_<n>` | Array of up to 16 completed-session records for that month; `n` = 0, 1, 2… found by probing | 1 |
 | `quarantine` | Last unreadable `active` value, for diagnosis | 1 |
-| `settings`, `goals`, `agg-…`, `dhikr-custom` | Planned (Phases 4–7) | — |
+| `settings` | `{ "hp": haptic profile 0–3, "mi": milestone interval 0/10/33/100 }`; invalid values fall back to defaults (Full, 10) | 1 |
+| `goals`, `agg-…`, `dhikr-custom` | Planned (Phases 5–7) | — |
 
 ## Session dictionary
 

@@ -10,8 +10,8 @@ Workflow per phase: Claude writes the code and docs → you build and test local
 | 1 | Foundation: project, navigation, theme, Home | Compiles, launches, navigation works, tests pass | Complete (simulator) |
 | 2 | Quick Count, CountingService, persistence, recovery | Counter tests pass, survives app close | Complete (simulator) |
 | 3 | Salah Tasbeeh | 99-count, cross-stage undo, one completion record | Complete (simulator) |
-| 4 | Haptics | Correct events, silent mode, settings persist, physical test | Next — awaiting approval |
-| 5 | Dhikr Library | Verified entries, Arabic or fallback | |
+| 4 | Haptics | Correct events, silent mode, settings persist, physical test | Complete (simulator and physical fēnix 6 Pro) |
+| 5 | Dhikr Library | Verified entries, Arabic or fallback | Next — awaiting approval |
 | 6 | Statistics and history | Totals reconcile, boundaries correct | |
 | 7 | Goals and streaks | Multi-goal, >100%, period resets | |
 | 8 | UI/UX refinement | No clipping, consistent design, scaffolding removed | |

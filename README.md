@@ -22,6 +22,17 @@ Offline Tasbeeh and Dhikr app for Garmin watches. Primary target: fēnix 6 Pro.
 
 Use another device with `DEVICE=<id> ./scripts/build.sh build`.
 
+## Install on the watch (Linux)
+
+1. Build: `./scripts/build.sh build` (creates `bin/tasbeeh.prg`, signed with your developer key).
+2. Connect the fēnix 6 Pro by USB. It appears in the Files app as a media device (MTP).
+3. Open the watch → `Primary` (internal storage) → `GARMIN` → `APPS`.
+4. Copy `bin/tasbeeh.prg` into `APPS`. Wait about 10 seconds, then use **Eject** in Files and unplug only once the watch has left the sidebar. Unplugging early leaves an incomplete file, which the watch silently deletes.
+5. On the watch: press START (activity/app list) → scroll to "Tasbeeh".
+
+Command-line alternative: `gio mount -li | grep -i -A3 garmin` shows the watch's `mtp://` address; then
+`gio copy bin/tasbeeh.prg "mtp://<address>/Primary/GARMIN/APPS/"`.
+
 ## Project layout
 
 See `docs/ARCHITECTURE.md`.

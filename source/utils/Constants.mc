@@ -2,7 +2,7 @@ import Toybox.Lang;
 
 module Constants {
     // Keep in step with the version attribute in manifest.xml.
-    const APP_VERSION = "0.3.0";
+    const APP_VERSION = "0.4.0";
 
     // Persistent storage schema. Bump only with a migration (see DATA_MODEL.md).
     const SCHEMA_VERSION = 1;

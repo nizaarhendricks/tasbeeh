@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — unreleased (Phase 4: Haptics)
+- HapticManager: the only code that vibrates. Respects the profile and the watch's own vibration setting; completion patterns are never cut off by counts; a vibration failure never affects counting.
+- Patterns differ by rhythm: count tick, milestone double tick, stage/target long pulse, Tasbeeh complete long-short-long, undo faint double, error fast triple, resumed soft pulse.
+- Profiles: Silent, Subtle (completions), Balanced (each count and completions), Full (also milestones, default). Milestones: off, every 10 (default), 33 or 100.
+- Settings screen replaces the placeholder: Vibration, Milestones, Preview vibration, About. Settings persist.
+- 13 new unit tests (74 total).
+- DOWN also counts on both counters (D11), as the DOWN key so swipes never count.
+- docs/ROADMAP.md: future features, plus tap-to-count and ring clicker as nice-to-haves.
+
 ## 0.3.0 — unreleased (Phase 3: Salah Tasbeeh)
 - Guided Salah Tasbeeh: SubhanAllah, Alhamdulillah, Allahu Akbar, 33 each, advancing automatically at 33 and 66.
 - Undo crosses back into the previous phrase (0/33 → previous phrase 32/33).

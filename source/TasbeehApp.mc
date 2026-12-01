@@ -7,6 +7,8 @@ import Toybox.WatchUi;
 class TasbeehApp extends Application.AppBase {
     private var _counting as CountingService? = null;
     private var _salah as SalahTasbeehService? = null;
+    private var _settings as SettingsService? = null;
+    private var _haptics as HapticManager? = null;
 
     function initialize() {
         AppBase.initialize();
@@ -22,6 +24,9 @@ class TasbeehApp extends Application.AppBase {
         var counting = new CountingService(store, clock, SessionRecoveryService.recover(store, clock));
         _counting = counting;
         _salah = new SalahTasbeehService(counting);
+        var settings = new SettingsService(store);
+        _settings = settings;
+        _haptics = new HapticManager(settings);
     }
 
     function onStop(state as Dictionary?) as Void {
@@ -42,6 +47,14 @@ class TasbeehApp extends Application.AppBase {
 
     function getSalahService() as SalahTasbeehService {
         return _salah as SalahTasbeehService;
+    }
+
+    function getSettings() as SettingsService {
+        return _settings as SettingsService;
+    }
+
+    function getHaptics() as HapticManager {
+        return _haptics as HapticManager;
     }
 }
 

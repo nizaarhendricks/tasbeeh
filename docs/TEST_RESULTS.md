@@ -64,3 +64,17 @@ Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5), bu
 | P3-M10 | Quick Count unchanged | PASS | Counts normally with shared renderer |
 
 Changes made during the phase: chip overflow fix, paused pill dims fully, stage-complete chip removed (D9).
+
+## Phase 4 — 1 December 2026 — PASSED
+
+Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5) and **physical fēnix 6 Pro** (first device test). Build 0.4.0.
+
+| ID | Test | Result | Notes |
+|---|---|---|---|
+| Build | fenix6pro | PASS | First build, no warnings |
+| Unit | 74 tests | PASS (74/74) | 13 new haptic/settings tests |
+| P4-P1 | Install and open on watch | PASS | First attempt failed: file removed by watch after unplugging before the copy finished. Fixed by ejecting and waiting; README updated |
+| P4-P2..P8 | Vibration patterns, profiles, fast counting | PASS | Confirmed working on the watch by the developer; no tuning requested |
+| P4-P9 | DOWN counts like START (D11) | PASS | Added during phase |
+
+Changes made during the phase: DOWN also counts (D11); install instructions require eject; roadmap created with tap-to-count and ring clicker as nice-to-haves.

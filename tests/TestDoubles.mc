@@ -168,6 +168,58 @@ class SalahFixture {
     }
 }
 
+// HapticManager that records vibrations instead of using the motor.
+class RecordingHapticManager extends HapticManager {
+    var played as Array<Number> = [] as Array<Number>;
+    var now as Number = 0;
+    var systemOn as Boolean = true;
+    var throwOnVibrate as Boolean = false;
+    private var _pendingEvent as Number = -1;
+
+    function initialize(settings as SettingsService) {
+        HapticManager.initialize(settings);
+    }
+
+    function isAvailable() as Boolean {
+        return true;
+    }
+
+    function isSystemVibrationOn() as Boolean {
+        return systemOn;
+    }
+
+    function nowMs() as Number {
+        return now;
+    }
+
+    function trigger(event as Number) as Void {
+        _pendingEvent = event;
+        HapticManager.trigger(event);
+    }
+
+    function preview(event as Number) as Void {
+        _pendingEvent = event;
+        HapticManager.preview(event);
+    }
+
+    function vibrate(pattern as Array<Array<Number>>) as Void {
+        if (throwOnVibrate) {
+            throw new TestVibrationException();
+        }
+        played.add(_pendingEvent);
+    }
+}
+
+class TestVibrationException extends Lang.Exception {
+    function initialize() {
+        Exception.initialize();
+    }
+}
+
+function newTestSettings() as SettingsService {
+    return new SettingsService(new StorageManager(new MemoryStorageBackend()));
+}
+
 module TestData {
     function sampleRecord(id as String) as Dictionary {
         var session = new DhikrSession(id, Constants.SESSION_QUICK, "", 33, 1796000000);

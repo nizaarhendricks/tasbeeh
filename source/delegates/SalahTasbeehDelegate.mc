@@ -3,8 +3,8 @@ import Toybox.WatchUi;
 
 // Salah Tasbeeh buttons (same pattern as Quick Count):
 //   START    count (or resume, when paused); at 99 the completion screen opens
+//   DOWN     count too, so presses can be shared between two buttons (D11)
 //   UP       undo, crossing back into the previous phrase if needed
-//   DOWN     reserved for the statistics shortcut (Phase 6)
 //   hold UP  menu: pause/resume, restart stage, restart Tasbeeh, end session
 //   BACK     leave; the session stays saved and can be resumed from Home
 class SalahTasbeehDelegate extends WatchUi.BehaviorDelegate {
@@ -18,12 +18,30 @@ class SalahTasbeehDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
+        return countPress();
+    }
+
+    // The DOWN button itself (not "next page"), so a swipe on touchscreen
+    // watches never adds a count.
+    function onKey(keyEvent as KeyEvent) as Boolean {
+        if (keyEvent.getKey() == WatchUi.KEY_DOWN) {
+            return countPress();
+        }
+        return false;
+    }
+
+    private function countPress() as Boolean {
+        var haptics = getApp().getHaptics();
         if (_salah.isPaused()) {
             _counting.resume();
+            haptics.onResumed();
             WatchUi.requestUpdate();
             return true;
         }
-        if (_salah.increment() == CountResult.SESSION_COMPLETE) {
+        var result = _salah.increment();
+        // Milestones within a stage follow the number on screen.
+        haptics.onCount(result, (result == CountResult.SESSION_COMPLETE) ? Constants.SALAH_TOTAL : _salah.stageCount());
+        if (result == CountResult.SESSION_COMPLETE) {
             Navigator.showCompletion(_counting.getLastCompletedDuration());
             return true;
         }
@@ -32,11 +50,12 @@ class SalahTasbeehDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onPreviousPage() as Boolean {
-        _salah.undo();
+        getApp().getHaptics().onUndo(_salah.undo());
         WatchUi.requestUpdate();
         return true;
     }
 
+    // Swipe up on touchscreen watches: ignored on the counter.
     function onNextPage() as Boolean {
         return true;
     }

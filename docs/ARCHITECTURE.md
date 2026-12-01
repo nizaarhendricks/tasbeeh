@@ -62,13 +62,25 @@ Services are created once in `TasbeehApp.onStart` and reached through `getApp()`
 
 The Salah stage is never stored: it is computed from the session position (0–32, 33–65, 66–98; 99 = complete), so stage and count cannot disagree. Navigator.openCounter is the single entry to either counter and applies D3.
 
+## Phase 4 files
+
+| File | Purpose |
+|---|---|
+| `platform/HapticPolicy.mc` | Pure decisions: events, patterns, profiles, count-result mapping, priority |
+| `platform/HapticManager.mc` | Applies the policy with `Attention.vibrate`; the only vibration call in the app |
+| `settings/SettingsService.mc` | Haptic profile and milestone interval, validated and persisted |
+| `settings/SettingsMenus.mc` | Settings, choice and preview menus |
+| `tests/HapticTests.mc` | Patterns, profiles, mapping, priority, failure handling, settings |
+
+Delegates report each count result to HapticManager; services never vibrate.
+
 ## Input model (fēnix 6 Pro)
 
 | Button | Home | Counters (Phase 2+) |
 |---|---|---|
 | START | Open selected | Count (resume if paused) |
 | UP | Previous entry | Undo |
-| DOWN | Next entry | Reserved: statistics shortcut (Phase 6) |
+| DOWN | Next entry | Count, same as START (D11) |
 | Hold UP | Settings | Counter menu |
 | BACK | Exit app | Leave; session kept for resuming |
 | LIGHT | Not available to apps | — |
@@ -83,3 +95,5 @@ The Salah stage is never stored: it is computed from the session position (0–3
 - Text that could reach the bezel is fitted with `DrawingUtils.pickFittingFont` against the round-screen chord width.
 - Colours use the 64-colour MIP palette to avoid dithering.
 - Arc angles: Garmin's 0° is 3 o'clock, counter-clockwise; progress rings start at 12 o'clock and run clockwise.
+
+Future features and nice-to-haves: see `docs/ROADMAP.md`.

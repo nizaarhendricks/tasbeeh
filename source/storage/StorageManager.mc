@@ -4,6 +4,7 @@ module StorageKeys {
     const SCHEMA = "schema";
     const ACTIVE = "active";
     const QUARANTINE = "quarantine";
+    const SETTINGS = "settings";
     const SESSION_CHUNK_PREFIX = "s";
 }
 
@@ -45,6 +46,14 @@ class StorageManager {
 
     function quarantineActive(raw) as Boolean {
         return _backend.setValue(StorageKeys.QUARANTINE, raw);
+    }
+
+    function loadSettings() {
+        return _backend.getValue(StorageKeys.SETTINGS);
+    }
+
+    function saveSettings(settings as Dictionary) as Boolean {
+        return _backend.setValue(StorageKeys.SETTINGS, settings);
     }
 
     // Appends a completed-session record to its month. One storage write:
