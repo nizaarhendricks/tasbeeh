@@ -75,6 +75,15 @@ Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5) and
 | Unit | 74 tests | PASS (74/74) | 13 new haptic/settings tests |
 | P4-P1 | Install and open on watch | PASS | First attempt failed: file removed by watch after unplugging before the copy finished. Fixed by ejecting and waiting; README updated |
 | P4-P2..P8 | Vibration patterns, profiles, fast counting | PASS | Confirmed working on the watch by the developer; no tuning requested |
-| P4-P9 | DOWN counts like START (D11) | PASS | Added during phase |
+| P4-P9 | DOWN counts like START (D11) | FAIL (corrected record) | Recorded as PASS at Phase 4 close without being confirmed. Found failing in Phase 5: the system delivers DOWN as "next page", which the counter ignored. Fixed in 0.5.0; retest in Phase 5 |
 
 Changes made during the phase: DOWN also counts (D11); install instructions require eject; roadmap created with tap-to-count and ring clicker as nice-to-haves.
+
+## Phase 5 — pending
+
+| ID | Result | Notes |
+|---|---|---|
+| Build | Pending | |
+| Unit tests (86) | Pending | |
+| P5-S1..S6 | Pending | |
+| P5-P1..P2 (physical) | Pending | |

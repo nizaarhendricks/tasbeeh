@@ -9,6 +9,7 @@ class TasbeehApp extends Application.AppBase {
     private var _salah as SalahTasbeehService? = null;
     private var _settings as SettingsService? = null;
     private var _haptics as HapticManager? = null;
+    private var _library as DhikrLibraryService? = null;
 
     function initialize() {
         AppBase.initialize();
@@ -27,6 +28,7 @@ class TasbeehApp extends Application.AppBase {
         var settings = new SettingsService(store);
         _settings = settings;
         _haptics = new HapticManager(settings);
+        _library = new DhikrLibraryService(store, new PropertyReader());
     }
 
     function onStop(state as Dictionary?) as Void {
@@ -34,6 +36,15 @@ class TasbeehApp extends Application.AppBase {
         if (counting != null) {
             counting.onAppStop();
         }
+    }
+
+    // Phone settings changed (custom Dhikr names and targets).
+    function onSettingsChanged() as Void {
+        var library = _library;
+        if (library != null) {
+            library.reload();
+        }
+        WatchUi.requestUpdate();
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
@@ -55,6 +66,10 @@ class TasbeehApp extends Application.AppBase {
 
     function getHaptics() as HapticManager {
         return _haptics as HapticManager;
+    }
+
+    function getLibrary() as DhikrLibraryService {
+        return _library as DhikrLibraryService;
     }
 }
 

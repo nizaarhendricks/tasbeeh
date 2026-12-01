@@ -12,7 +12,8 @@ class HomeView extends WatchUi.View {
     private var _labels as Array<String>;
     private var _title as String;
     private var _dateLabel as String = "";
-    private var _resumeLabel as String = "";
+    private var _resumeName as String = "";
+    private var _resumeDetail as String = "";
     private var _selected as Number = 0;
     private var _metrics as LayoutMetrics? = null;
     private var _selectedFont as FontType = Graphics.FONT_MEDIUM;
@@ -48,12 +49,14 @@ class HomeView extends WatchUi.View {
 
     function onShow() as Void {
         _dateLabel = DateUtils.formatHeaderDate(Time.now());
-        _resumeLabel = "";
+        _resumeName = "";
+        _resumeDetail = "";
         var session = getApp().getCountingService().getSession();
         if (session != null && session.count > 0) {
-            _resumeLabel = session.isPaused()
-                ? Lang.format(Res.str(Rez.Strings.CaptionPaused), [CounterMenus.progressText(session)])
-                : CounterMenus.sessionSummary(session);
+            // Two lines: the full name, then the progress.
+            _resumeName = CounterMenus.sessionName(session);
+            var detail = CounterMenus.progressDetail(session);
+            _resumeDetail = session.isPaused() ? Lang.format(Res.str(Rez.Strings.CaptionPaused), [detail]) : detail;
         }
     }
 
@@ -77,10 +80,22 @@ class HomeView extends WatchUi.View {
         drawHeader(dc, m);
         drawCarousel(dc, m);
         DrawingUtils.drawScrollDots(dc, m, _items.size(), _selected);
-        if (_resumeLabel.length() > 0) {
-            dc.setColor(Theme.COLOR_EMERALD, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(m.centerX, m.pctHeight(84), Theme.FONT_CAPTION, _resumeLabel, Theme.JUSTIFY_CENTER);
+        if (_resumeName.length() > 0) {
+            drawResumeCaption(dc, m);
         }
+    }
+
+    // Open session, on two lines below the list: the name in emerald, the
+    // progress in grey. Only an unusually long name is shortened.
+    private function drawResumeCaption(dc as Dc, m as LayoutMetrics) as Void {
+        var nameY = m.pctHeight(81);
+        var detailY = m.pctHeight(88);
+        var name = TextUtils.fitWithSuffix(dc, _resumeName, "", Theme.FONT_CAPTION,
+            2 * m.halfWidthAt(nameY) - m.pctWidth(6));
+        dc.setColor(Theme.COLOR_EMERALD, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(m.centerX, nameY, Theme.FONT_CAPTION, name, Theme.JUSTIFY_CENTER);
+        dc.setColor(Theme.COLOR_TEXT_SECONDARY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(m.centerX, detailY, Theme.FONT_CAPTION, _resumeDetail, Theme.JUSTIFY_CENTER);
     }
 
     private function drawHeader(dc as Dc, m as LayoutMetrics) as Void {

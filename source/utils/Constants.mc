@@ -2,7 +2,7 @@ import Toybox.Lang;
 
 module Constants {
     // Keep in step with the version attribute in manifest.xml.
-    const APP_VERSION = "0.4.0";
+    const APP_VERSION = "0.5.0";
 
     // Persistent storage schema. Bump only with a migration (see DATA_MODEL.md).
     const SCHEMA_VERSION = 1;
@@ -35,6 +35,11 @@ module Constants {
     const SALAH_STAGE_SIZE = 33;
     const SALAH_TOTAL = 99;
     const SALAH_DHIKR_ID = "salah";
+
+    // Custom Dhikr entered in phone settings (D6).
+    const CUSTOM_DHIKR_SLOTS = 3;
+    const CUSTOM_NAME_MAX = 24;
+    const CUSTOM_DEFAULT_TARGET = 100;
 
     // Quick Count target choices; 0 means no target.
     function targetPresets() as Array<Number> {

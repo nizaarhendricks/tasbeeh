@@ -27,20 +27,47 @@ module CounterMenus {
 
     // D3: another kind of session has counts. Offer to resume it or to save
     // it and start the requested counter.
-    function openConflict(counting as CountingService, active as DhikrSession, wantedKind as Number) as Void {
+    function openConflict(counting as CountingService, active as DhikrSession, wantedKind as Number, wantedDhikrId as String?) as Void {
         var menu = new WatchUi.Menu2({ :title => Res.str(Rez.Strings.ConflictTitle) });
         menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.ConflictResume), sessionSummary(active), :resume, null));
-        menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.ConflictNew), kindName(wantedKind), :startNew, null));
-        WatchUi.pushView(menu, new SessionConflictDelegate(counting, wantedKind), WatchUi.SLIDE_UP);
+        var wantedName = kindName(wantedKind);
+        if (wantedDhikrId != null) {
+            var name = getApp().getLibrary().displayName(wantedDhikrId);
+            if (name != null) {
+                wantedName = name;
+            }
+        }
+        menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.ConflictNew), wantedName, :startNew, null));
+        WatchUi.pushView(menu, new SessionConflictDelegate(counting, wantedKind, wantedDhikrId), WatchUi.SLIDE_UP);
     }
 
     function kindName(kind as Number) as String {
         return Res.str((kind == Constants.SESSION_SALAH) ? Rez.Strings.MenuSalah : Rez.Strings.MenuQuickCount);
     }
 
-    // e.g. "Quick Count: 18" or "Salah Tasbeeh: 45/99".
+    // e.g. "Quick Count: 18", "Astaghfirullah: 40" or "Salah Tasbeeh: 45/99".
     function sessionSummary(session as DhikrSession) as String {
-        return kindName(session.kind) + ": " + progressText(session);
+        return sessionName(session) + ": " + progressText(session);
+    }
+
+    // The Dhikr name for a library session, otherwise the counter's name.
+    function sessionName(session as DhikrSession) as String {
+        if (session.kind == Constants.SESSION_QUICK && session.dhikrId.length() > 0) {
+            var name = getApp().getLibrary().displayName(session.dhikrId);
+            if (name != null) {
+                return name;
+            }
+        }
+        return kindName(session.kind);
+    }
+
+    // Progress for the Home caption: "4 of 100", "45 of 99", or "18" without a target.
+    function progressDetail(session as DhikrSession) as String {
+        var count = NumberUtils.formatThousands(session.position);
+        if (session.target > 0) {
+            return count + " " + Res.str(Rez.Strings.OfLabel) + " " + NumberUtils.formatThousands(session.target);
+        }
+        return count;
     }
 
     function progressText(session as DhikrSession) as String {
@@ -50,7 +77,7 @@ module CounterMenus {
         return NumberUtils.formatThousands(session.position);
     }
 
-    function buildTargetMenu(service as CountingService) as WatchUi.Menu2 {
+    function buildTargetMenu() as WatchUi.Menu2 {
         var menu = new WatchUi.Menu2({ :title => Res.str(Rez.Strings.MenuTarget) });
         var presets = Constants.targetPresets();
         for (var i = 0; i < presets.size(); i++) {

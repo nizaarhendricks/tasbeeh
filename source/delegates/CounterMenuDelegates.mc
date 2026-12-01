@@ -16,7 +16,8 @@ class CounterMenuDelegate extends WatchUi.Menu2InputDelegate {
             _service.togglePause();
             WatchUi.popView(WatchUi.SLIDE_DOWN);
         } else if (id == :target) {
-            WatchUi.switchToView(CounterMenus.buildTargetMenu(_service), new TargetMenuDelegate(_service), WatchUi.SLIDE_LEFT);
+            WatchUi.switchToView(CounterMenus.buildTargetMenu(),
+                new TargetMenuDelegate(_service.method(:setTarget), _service.getTarget()), WatchUi.SLIDE_LEFT);
         } else if (id == :reset) {
             WatchUi.switchToView(new WatchUi.Confirmation(Res.str(Rez.Strings.ConfirmReset)),
                 new ResetConfirmDelegate(_service), WatchUi.SLIDE_IMMEDIATE);
@@ -30,24 +31,26 @@ class CounterMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-// Target choice: presets or custom.
+// Target choice: presets or custom. `onChosen` receives the target and
+// returns whether it was applied (counter target or a library Dhikr target).
 class TargetMenuDelegate extends WatchUi.Menu2InputDelegate {
-    private var _service as CountingService;
+    private var _onChosen as Method;
+    private var _current as Number;
 
-    function initialize(service as CountingService) {
+    function initialize(onChosen as Method, current as Number) {
         Menu2InputDelegate.initialize();
-        _service = service;
+        _onChosen = onChosen;
+        _current = current;
     }
 
     function onSelect(item as MenuItem) as Void {
         var id = item.getId();
         if (id == :custom) {
-            var current = _service.getTarget();
-            var editor = new TargetEditor(current > 0 ? current : 100);
+            var editor = new TargetEditor(_current > 0 ? _current : 100);
             var view = new CustomTargetView(editor);
-            WatchUi.switchToView(view, new CustomTargetDelegate(_service, editor, view), WatchUi.SLIDE_LEFT);
+            WatchUi.switchToView(view, new CustomTargetDelegate(_onChosen, editor, view), WatchUi.SLIDE_LEFT);
         } else if (id instanceof Number) {
-            _service.setTarget(id as Number);
+            _onChosen.invoke(id as Number);
             WatchUi.popView(WatchUi.SLIDE_RIGHT);
         }
     }
@@ -73,13 +76,13 @@ class ResetConfirmDelegate extends WatchUi.ConfirmationDelegate {
 // Custom target editor: UP/DOWN change the digit, START moves right and
 // confirms on the last digit, BACK moves left and cancels on the first.
 class CustomTargetDelegate extends WatchUi.BehaviorDelegate {
-    private var _service as CountingService;
+    private var _onChosen as Method;
     private var _editor as TargetEditor;
     private var _view as CustomTargetView;
 
-    function initialize(service as CountingService, editor as TargetEditor, view as CustomTargetView) {
+    function initialize(onChosen as Method, editor as TargetEditor, view as CustomTargetView) {
         BehaviorDelegate.initialize();
-        _service = service;
+        _onChosen = onChosen;
         _editor = editor;
         _view = view;
     }
@@ -101,7 +104,7 @@ class CustomTargetDelegate extends WatchUi.BehaviorDelegate {
     function onSelect() as Boolean {
         if (_editor.advance()) {
             if (_editor.isValid()) {
-                _service.setTarget(_editor.value());
+                _onChosen.invoke(_editor.value());
                 WatchUi.popView(WatchUi.SLIDE_RIGHT);
                 return true;
             }

@@ -34,6 +34,32 @@
     <string id="PhraseSubhanAllah">SubhanAllah</string>
     <string id="PhraseAlhamdulillah">Alhamdulillah</string>
     <string id="PhraseAllahuAkbar">Allahu Akbar</string>
+
+    <!-- Dhikr Library. Wording and sources: docs/RELIGIOUS_CONTENT.md -->
+    <string id="PhraseAstaghfirullah">Astaghfirullah</string>
+    <string id="PhraseTahlil">La ilaha illallah</string>
+    <string id="PhraseTasbihHamd">SubhanAllahi wa bihamdihi</string>
+    <string id="PhraseSalawat">Allahumma salli ala Muhammad</string>
+    <string id="MeaningSubhanAllah">Glory be to Allah</string>
+    <string id="MeaningAlhamdulillah">All praise is for Allah</string>
+    <string id="MeaningAllahuAkbar">Allah is the Greatest</string>
+    <string id="MeaningAstaghfirullah">I seek forgiveness from Allah</string>
+    <string id="MeaningTahlil">There is no god but Allah</string>
+    <string id="MeaningTasbihHamd">Glory be to Allah, and praise be to Him</string>
+    <string id="MeaningSalawat">O Allah, send blessings upon Muhammad</string>
+    <string id="CustomLabel">Custom (phone settings)</string>
+    <string id="ChipTarget">TARGET $1$</string>
+    <string id="LibraryStart">Start counting</string>
+    <string id="LibraryMenuTitle">Dhikr</string>
+    <string id="LibraryDefaultTarget">Use default target</string>
+
+    <!-- Phone settings (Garmin Connect app) -->
+    <string id="SettingCustom1Name">Custom Dhikr 1: name</string>
+    <string id="SettingCustom1Target">Custom Dhikr 1: target</string>
+    <string id="SettingCustom2Name">Custom Dhikr 2: name</string>
+    <string id="SettingCustom2Target">Custom Dhikr 2: target</string>
+    <string id="SettingCustom3Name">Custom Dhikr 3: name</string>
+    <string id="SettingCustom3Target">Custom Dhikr 3: target</string>
     <string id="MenuRestartStage">Restart stage</string>
     <string id="MenuRestartSession">Restart Tasbeeh</string>
     <string id="ConfirmRestartStage">Restart this stage?</string>
@@ -48,6 +74,9 @@
     <string id="ConflictNew">Save, start new</string>
 
     <!-- Settings -->
+    <string id="SettingDhikrText">Dhikr text</string>
+    <string id="TextArabicOnly">Arabic only</string>
+    <string id="TextArabicLatin">Arabic + transliteration</string>
     <string id="SettingVibration">Vibration</string>
     <string id="SettingMilestones">Milestones</string>
     <string id="SettingPreview">Preview vibration</string>

@@ -216,6 +216,23 @@ class TestVibrationException extends Lang.Exception {
     }
 }
 
+// Phone settings held in memory.
+class TestPropertyReader extends PropertyReader {
+    var values as Dictionary = {};
+
+    function initialize() {
+        PropertyReader.initialize();
+    }
+
+    function read(key as String) {
+        return values.hasKey(key) ? values[key] : null;
+    }
+}
+
+function newTestLibrary(backend as MemoryStorageBackend, properties as TestPropertyReader) as DhikrLibraryService {
+    return new DhikrLibraryService(new StorageManager(backend), properties);
+}
+
 function newTestSettings() as SettingsService {
     return new SettingsService(new StorageManager(new MemoryStorageBackend()));
 }

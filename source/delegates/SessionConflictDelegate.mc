@@ -6,11 +6,13 @@ import Toybox.WatchUi;
 class SessionConflictDelegate extends WatchUi.Menu2InputDelegate {
     private var _counting as CountingService;
     private var _wantedKind as Number;
+    private var _wantedDhikrId as String?;
 
-    function initialize(counting as CountingService, wantedKind as Number) {
+    function initialize(counting as CountingService, wantedKind as Number, wantedDhikrId as String?) {
         Menu2InputDelegate.initialize();
         _counting = counting;
         _wantedKind = wantedKind;
+        _wantedDhikrId = wantedDhikrId;
     }
 
     function onSelect(item as MenuItem) as Void {
@@ -20,7 +22,7 @@ class SessionConflictDelegate extends WatchUi.Menu2InputDelegate {
             Navigator.openCounter(session.kind, true);
         } else if (id == :startNew) {
             if (_counting.endSession()) {
-                Navigator.openCounter(_wantedKind, true);
+                Navigator.openRequest(_wantedKind, _wantedDhikrId, true);
             } else {
                 // Could not save the open session: keep it and show it, so
                 // the "NOT SAVED" warning is visible and nothing is lost.

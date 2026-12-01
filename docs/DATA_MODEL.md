@@ -18,8 +18,11 @@ Schema version **1** (Phase 2; Phase 3 added optional fields `po` and `ph`, read
 | `active` | The single active session (D3), as a session dictionary | 1 |
 | `s<YYYYMM>_<n>` | Array of up to 16 completed-session records for that month; `n` = 0, 1, 2… found by probing | 1 |
 | `quarantine` | Last unreadable `active` value, for diagnosis | 1 |
-| `settings` | `{ "hp": haptic profile 0–3, "mi": milestone interval 0/10/33/100 }`; invalid values fall back to defaults (Full, 10) | 1 |
-| `goals`, `agg-…`, `dhikr-custom` | Planned (Phases 5–7) | — |
+| `settings` | `{ "hp": haptic profile 0–3, "mi": milestone interval 0/10/33/100, "dt": Dhikr text 0 Arabic only / 1 Arabic + transliteration }`; invalid or missing values fall back to defaults (Full, 10, Arabic only) | 1 |
+| `dhikr-targets` | `{ dhikrId: target }` for entries whose target the user changed (0 = no target); others use the entry's default | 1 |
+| `goals`, `agg-…` | Planned (Phases 6–7) | — |
+
+Custom Dhikr are not stored here: they live in the app's phone settings (`custom1Name` … `custom3Target`), owned by Garmin Connect.
 
 ## Session dictionary
 
@@ -27,7 +30,7 @@ Schema version **1** (Phase 2; Phase 3 added optional fields `po` and `ph`, read
 |---|---|---|
 | `id` | String | Unique id: start seconds + random suffix |
 | `ki` | Number | Kind: 1 Quick Count, 2 Salah Tasbeeh |
-| `dh` | String | Dhikr id ("" until the library exists, Phase 5) |
+| `dh` | String | Dhikr id: "" for free Quick Count, "salah" for Salah Tasbeeh, a library id (e.g. "astaghfirullah", "custom1") otherwise. Ids never change |
 | `tg` | Number | Target, 0 = none, max 99,999 |
 | `c` | Number | Recitations (informational; recomputed from `dy` on load) |
 | `po` | Number | Position: what the counter shows. Equals `c` for Quick Count; Salah 0–99, may be less than `c` after "restart stage" (D1). Missing in 0.2.0 data: derived as `c` |

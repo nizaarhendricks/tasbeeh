@@ -21,10 +21,12 @@ class SalahTasbeehDelegate extends WatchUi.BehaviorDelegate {
         return countPress();
     }
 
-    // The DOWN button itself (not "next page"), so a swipe on touchscreen
-    // watches never adds a count.
+    // DOWN counts too (D11). On button-only watches the system delivers the
+    // DOWN button as "next page" (below), so it is counted there. On
+    // touchscreen watches "next page" can be a swipe, so only the physical
+    // DOWN key counts. Each press takes exactly one of the two paths.
     function onKey(keyEvent as KeyEvent) as Boolean {
-        if (keyEvent.getKey() == WatchUi.KEY_DOWN) {
+        if (DeviceCapabilities.hasTouchScreen() && keyEvent.getKey() == WatchUi.KEY_DOWN) {
             return countPress();
         }
         return false;
@@ -55,8 +57,12 @@ class SalahTasbeehDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    // Swipe up on touchscreen watches: ignored on the counter.
+    // DOWN on button-only watches; ignored on touchscreen watches, where it
+    // may be a swipe.
     function onNextPage() as Boolean {
+        if (!DeviceCapabilities.hasTouchScreen()) {
+            return countPress();
+        }
         return true;
     }
 

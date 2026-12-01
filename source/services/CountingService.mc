@@ -120,6 +120,29 @@ class CountingService {
         startOrResume(Constants.SESSION_QUICK);
     }
 
+    // Starts Quick Count for a library Dhikr with the given target, unless a
+    // session is already open (callers resolve that first, see Navigator).
+    function startQuickWith(dhikrId as String, target as Number) as Void {
+        if (_session != null) {
+            return;
+        }
+        var now = _clock.nowSeconds();
+        _session = newSession(Constants.SESSION_QUICK, dhikrId, target, now);
+    }
+
+    // True if the open session is not the one being asked for: a different
+    // kind, or (when `dhikrId` is given) a different Dhikr.
+    function differsFrom(kind as Number, dhikrId as String?) as Boolean {
+        var s = _session;
+        if (s == null) {
+            return false;
+        }
+        if (s.kind != kind) {
+            return true;
+        }
+        return dhikrId != null && !s.dhikrId.equals(dhikrId);
+    }
+
     // Drops an active session that has no recitations (nothing to keep).
     function discardIfEmpty() as Void {
         var s = _session;

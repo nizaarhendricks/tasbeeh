@@ -92,4 +92,28 @@ Physical fēnix 6 Pro checks (the simulator cannot vibrate):
 | P4-P8 | Fast counting (several presses per second) feels clean, no backlog of vibrations |
 | P4-P9 | DOWN counts like START on Quick Count and Salah (same vibration); DOWN still scrolls on Home and changes digits in the target editor |
 
+## Phase 5
+
+Unit tests (12 new, 86 total; Dhikr text setting in `HapticTests.mc`) in `tests/LibraryTests.mc`: seven presets with ids, default targets, names, meanings and Arabic; target override persists and resets; invalid targets and unknown ids rejected; target save failure reported; custom entries from phone settings (trimmed, empty skipped, long names cut, invalid target defaulted); reload picks up changed settings; Quick Count with a Dhikr uses its target and never replaces an open session; differsFrom by kind and Dhikr; Dhikr id survives recovery; trim; word splitting.
+
+Simulator checks:
+
+| ID | Check |
+|---|---|
+| P5-S1 | Library opens: dome, title, Arabic image, transliteration, meaning, "TARGET 33", position dots; UP/DOWN through all 7 |
+| P5-S2 | START on Astaghfirullah: Quick Count with the Arabic in the pill, "of 100"; same for Allahumma salli ala Muhammad without clipping |
+| P5-S3 | BACK to Home: caption "Astaghfirullah: N"; Quick Count entry resumes it |
+| P5-S4 | With Astaghfirullah counts, START another Dhikr: "In progress" menu; "Save, start new" opens the new Dhikr |
+| P5-S5 | Hold UP in library → Target → 300: chip "TARGET 300"; "Use default target" appears and restores 100 |
+| P5-S8 | DOWN counts like START on Quick Count, library Dhikr and Salah Tasbeeh (simulator and watch) |
+| P5-S7 | Settings → Dhikr text: default "Arabic only". Library shows Arabic alone; Quick Count and Salah show dome, "QUICK COUNT"/"SALAH TASBEEH" and the Arabic in the green pill; count clear of "of 33". Switch to "Arabic + transliteration": the title shows the transliteration; library adds transliteration and meaning |
+| P5-S6 | Simulator settings editor: custom1Name "Ya Latif", target 129 → entry appears at the end, "Custom (phone settings)" |
+
+Physical checks:
+
+| ID | Check |
+|---|---|
+| P5-P1 | Arabic of all 7 entries is clear and the vowel marks are legible on the watch |
+| P5-P2 | Long names ("Allahumma salli ala Muhammad") fit without clipping |
+
 Later phases add the full matrices from the instructions (counter, Salah, statistics, goals, persistence, device).

@@ -1,9 +1,19 @@
 import Toybox.Lang;
 
+// How Dhikr are shown (D12).
+module DhikrText {
+    const ARABIC_ONLY = 0;          // default
+    const ARABIC_AND_LATIN = 1;     // Arabic plus transliteration (and meaning in the library)
+}
+
 // Choices offered in Settings.
 module SettingsChoices {
     function milestones() as Array<Number> {
         return [0, 10, 33, 100] as Array<Number>;
+    }
+
+    function dhikrTextModes() as Array<Number> {
+        return [DhikrText.ARABIC_ONLY, DhikrText.ARABIC_AND_LATIN] as Array<Number>;
     }
 
     function profiles() as Array<Number> {
@@ -17,6 +27,7 @@ class SettingsService {
     private var _store as StorageManager;
     private var _hapticProfile as Number = HapticProfile.DEFAULT;
     private var _milestoneInterval as Number = 10;
+    private var _dhikrText as Number = DhikrText.ARABIC_ONLY;
     private var _saveFailed as Boolean = false;
 
     function initialize(store as StorageManager) {
@@ -31,6 +42,22 @@ class SettingsService {
     // 0 means milestones are off.
     function getMilestoneInterval() as Number {
         return _milestoneInterval;
+    }
+
+    function getDhikrText() as Number {
+        return _dhikrText;
+    }
+
+    function showsTransliteration() as Boolean {
+        return _dhikrText == DhikrText.ARABIC_AND_LATIN;
+    }
+
+    function setDhikrText(mode as Number) as Boolean {
+        if (SettingsChoices.dhikrTextModes().indexOf(mode) < 0) {
+            return false;
+        }
+        _dhikrText = mode;
+        return save();
     }
 
     function isSaveFailing() as Boolean {
@@ -69,10 +96,14 @@ class SettingsService {
         if (interval instanceof Number && isValidInterval(interval as Number)) {
             _milestoneInterval = interval as Number;
         }
+        var text = d["dt"];
+        if (text instanceof Number && SettingsChoices.dhikrTextModes().indexOf(text as Number) >= 0) {
+            _dhikrText = text as Number;
+        }
     }
 
     private function save() as Boolean {
-        _saveFailed = !_store.saveSettings({ "hp" => _hapticProfile, "mi" => _milestoneInterval });
+        _saveFailed = !_store.saveSettings({ "hp" => _hapticProfile, "mi" => _milestoneInterval, "dt" => _dhikrText });
         return !_saveFailed;
     }
 
