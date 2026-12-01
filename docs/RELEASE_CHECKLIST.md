@@ -7,7 +7,7 @@
 - [ ] Physical fēnix 6 Pro testing complete, including vibration and battery
 - [ ] Every declared device passes runtime tests (DEVICE_COMPATIBILITY.md)
 - [ ] Development scaffolding removed (ModulePendingView, PendingMessage, BackHint)
-- [ ] Religious content reviewed and sourced
+- [ ] Religious content reviewed by a qualified person and recorded in docs/RELIGIOUS_CONTENT.md
 - [ ] Manifest version, CHANGELOG and Constants.APP_VERSION agree
 - [ ] `.iq` package exported and contents checked
 - [ ] Store description, screenshots and icon prepared

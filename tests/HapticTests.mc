@@ -201,3 +201,20 @@ function testSettingsSaveFailureIsReported(logger as Logger) as Boolean {
     Test.assertEqual(settings.isSaveFailing(), false);
     return true;
 }
+
+(:test)
+function testDhikrTextDefaultsToArabicOnlyAndPersists(logger as Logger) as Boolean {
+    var backend = new MemoryStorageBackend();
+    var settings = new SettingsService(new StorageManager(backend));
+    Test.assertEqual(settings.getDhikrText(), DhikrText.ARABIC_ONLY);
+    Test.assertEqual(settings.showsTransliteration(), false);
+    Test.assertEqual(settings.setDhikrText(DhikrText.ARABIC_AND_LATIN), true);
+    var reloaded = new SettingsService(new StorageManager(backend));
+    Test.assertEqual(reloaded.showsTransliteration(), true);
+    Test.assertEqual(reloaded.setDhikrText(7), false);
+    Test.assertEqual(reloaded.getDhikrText(), DhikrText.ARABIC_AND_LATIN);
+    // Settings saved before 0.5.0 have no "dt": default applies.
+    backend.data["settings"] = { "hp" => HapticProfile.FULL, "mi" => 10 };
+    Test.assertEqual(new SettingsService(new StorageManager(backend)).getDhikrText(), DhikrText.ARABIC_ONLY);
+    return true;
+}

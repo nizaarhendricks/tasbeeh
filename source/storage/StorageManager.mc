@@ -5,6 +5,7 @@ module StorageKeys {
     const ACTIVE = "active";
     const QUARANTINE = "quarantine";
     const SETTINGS = "settings";
+    const DHIKR_TARGETS = "dhikr-targets";
     const SESSION_CHUNK_PREFIX = "s";
 }
 
@@ -54,6 +55,14 @@ class StorageManager {
 
     function saveSettings(settings as Dictionary) as Boolean {
         return _backend.setValue(StorageKeys.SETTINGS, settings);
+    }
+
+    function loadDhikrTargets() {
+        return _backend.getValue(StorageKeys.DHIKR_TARGETS);
+    }
+
+    function saveDhikrTargets(targets as Dictionary) as Boolean {
+        return _backend.setValue(StorageKeys.DHIKR_TARGETS, targets);
     }
 
     // Appends a completed-session record to its month. One storage write:

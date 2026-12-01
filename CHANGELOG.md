@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 — unreleased (Phase 5: Dhikr Library)
+- Dhikr Library with 7 built-in entries: Arabic (pre-rendered with correct shaping), transliteration, meaning and suggested target. Sources in docs/RELIGIOUS_CONTENT.md.
+- START counts the shown Dhikr in Quick Count with its name in the pill; hold UP for start, target and default target.
+- Each Dhikr keeps its own target; changes persist.
+- Up to three custom Dhikr from phone settings (D6), name and target.
+- Choosing a different Dhikr while one has counts uses the D3 prompt; Home caption shows the Dhikr name.
+- Target menus and custom target editor shared between counter and library.
+- 11 new unit tests (85 total).
+- Fix: DOWN now counts on button-only watches (the system delivers it as "next page"; the 0.4.0 handler never ran).
+- Library: meanings wrap less and no longer touch the target chip; Dhikr menu has a short title.
+- Setting "Dhikr text": Arabic only (default) or Arabic + transliteration (D12). Counters keep the dome and gold title; the name pill is replaced by the Dhikr in Arabic, white on black like the library (dimmed set when paused); the transliteration appears as a small grey line under it when chosen. A Dhikr started from the library is titled "DHIKR LIBRARY".
+- Home: "Continue" entry, first and selected while a session is open (D13).
+- Home shows an open session on two lines: the full Dhikr name, then its progress ("4 of 100", "45 of 99", "Paused: 18").
+
 ## 0.4.0 — unreleased (Phase 4: Haptics)
 - HapticManager: the only code that vibrates. Respects the profile and the watch's own vibration setting; completion patterns are never cut off by counts; a vibration failure never affects counting.
 - Patterns differ by rhythm: count tick, milestone double tick, stage/target long pulse, Tasbeeh complete long-short-long, undo faint double, error fast triple, resumed soft pulse.

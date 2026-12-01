@@ -16,6 +16,10 @@ Features kept off the critical path until counting, persistence and haptics are 
 | Data export | Future | Statistics and session history |
 | Cloud backup | Future | Optional, with explicit consent |
 
+## Optional: alternative Salah sequence
+
+Sahih Muslim 596 gives SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34 (100 in total). Could be offered as a setting; the default remains 33/33/33 (Sahih Muslim 597). See docs/RELIGIOUS_CONTENT.md.
+
 ## Nice to have: alternative counting input (added during Phase 4)
 
 Buttons stay the primary input because accuracy is the core promise. START and DOWN both count (D11) to spread button wear.

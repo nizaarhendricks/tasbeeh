@@ -10,7 +10,7 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 | Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Complete (simulator verified) |
 | Salah Tasbeeh 33/33/33 | 3 | Complete (simulator verified) |
 | Haptic system and settings | 4 | Complete (physically verified) |
-| Dhikr Library | 5 | Not started |
+| Dhikr Library | 5 | Complete (verified on watch; religious review pending) |
 | Statistics and history | 6 | Not started |
 | Goals and streaks | 7 | Not started |
 | UI/UX refinement | 8 | Not started |
@@ -32,7 +32,11 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 
 - **D10 — Haptic controls (Phase 4):** The four profiles replace the PDF's separate on/off switches (count, milestone, completion, goal); Silent is the master off. Event table: "33 completed" and "phrase transition" are one event (STAGE_COMPLETE), Quick Count's target uses the same long pulse; "goal reached" arrives with goals in Phase 7. Intensity is not offered because the hardware may ignore it.
 
-- **D11 — DOWN also counts (Phase 4 testing):** On both counters DOWN counts exactly like START, so daily presses can be shared between two buttons and spread wear. It is handled as the DOWN key, not "next page", so swipes on touchscreen watches never count. The statistics shortcut planned for DOWN moves to the counter menu (Phase 6).
+- **D11 — DOWN also counts (Phase 4 testing):** On both counters DOWN counts exactly like START, so daily presses can be shared between two buttons and spread wear. Button-only watches receive DOWN as "next page", which counts; on touchscreen watches only the physical DOWN key counts, so swipes never do (fixed in 0.5.0 after DOWN did not count). The statistics shortcut planned for DOWN moves to the counter menu (Phase 6).
+
+- **D12 — Dhikr text (Phase 5 testing):** Setting "Dhikr text": **Arabic only** (default) or **Arabic + transliteration**. Counters keep the reference layout (dome, gold title "SALAH TASBEEH" / "QUICK COUNT", count, goal, chip); in place of the name pill they show the Dhikr **in Arabic, white on black, like the library** (approved by the developer). A built-in Dhikr counted from the library is titled "DHIKR LIBRARY"; free Quick Count keeps "QUICK COUNT". Arabic + transliteration adds a small grey transliteration line under the Arabic, and the count uses one font size smaller to keep its spacing. The library shows the Arabic alone (Arabic only) or with transliteration and meaning. Custom Dhikr (no Arabic), the Home caption and menus always use the transliteration.
+
+- **D13 — Continue on Home (Phase 5):** While a session has counts, Home shows a "Continue" entry first and selects it, so opening the app and pressing START resumes exactly where you were. The two caption lines (name, progress) show only while Continue is selected. When the session ends, Home returns to the approved list. Opening straight into a session is not the default (possible Phase 8 setting).
 
 ## Corrections to the PDF specification
 

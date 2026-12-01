@@ -1,0 +1,9 @@
+<properties>
+    <!-- Custom Dhikr (D6), edited in the Garmin Connect app. An empty name hides the entry. -->
+    <property id="custom1Name" type="string"></property>
+    <property id="custom1Target" type="number">100</property>
+    <property id="custom2Name" type="string"></property>
+    <property id="custom2Target" type="number">100</property>
+    <property id="custom3Name" type="string"></property>
+    <property id="custom3Target" type="number">100</property>
+</properties>

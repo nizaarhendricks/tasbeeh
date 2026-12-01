@@ -14,7 +14,6 @@ module Theme {
     const COLOR_COMPLETE       = 0x55FF55;  // completion state
     const COLOR_ERROR          = 0xFF5555;
     const COLOR_TRACK          = 0x555555;  // unfilled progress track
-    const COLOR_PILL_FILL      = 0x005500;  // Dhikr name pill background
 
     // System fonts only, so text scales with each device's own font set.
     const FONT_CAPTION       = Graphics.FONT_XTINY;

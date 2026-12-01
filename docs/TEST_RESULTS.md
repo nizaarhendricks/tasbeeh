@@ -75,6 +75,28 @@ Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5) and
 | Unit | 74 tests | PASS (74/74) | 13 new haptic/settings tests |
 | P4-P1 | Install and open on watch | PASS | First attempt failed: file removed by watch after unplugging before the copy finished. Fixed by ejecting and waiting; README updated |
 | P4-P2..P8 | Vibration patterns, profiles, fast counting | PASS | Confirmed working on the watch by the developer; no tuning requested |
-| P4-P9 | DOWN counts like START (D11) | PASS | Added during phase |
+| P4-P9 | DOWN counts like START (D11) | FAIL (corrected record) | Recorded as PASS at Phase 4 close without being confirmed. Found failing in Phase 5: the system delivers DOWN as "next page", which the counter ignored. Fixed in 0.5.0; retest in Phase 5 |
 
 Changes made during the phase: DOWN also counts (D11); install instructions require eject; roadmap created with tap-to-count and ring clicker as nice-to-haves.
+
+## Phase 5 — 1 December 2026 — PASSED
+
+Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5) and physical fēnix 6 Pro. Build 0.5.0 (fix9).
+
+| ID | Test | Result | Notes |
+|---|---|---|---|
+| Build | fenix6pro | PASS | No warnings |
+| Unit | 86 tests | PASS (86/86) | 12 new; all earlier tests pass |
+| P5-S1 | Library browsing, Arabic, meaning, target | PASS | Screenshots of all 7 entries |
+| P5-S2 | Counting a library Dhikr | PASS | Title "DHIKR LIBRARY" (developer's choice) |
+| P5-S3 | Home caption / Continue | PASS | Superseded by D13 "Continue" entry |
+| P5-S4 | "Save, start new" between Dhikr | PASS | Confirmed by developer |
+| P5-S5 | Per-Dhikr target and default | PASS | |
+| P5-S6 | Custom Dhikr (simulator settings editor) | PASS | Confirmed by developer; phone settings need a store install |
+| P5-S7 | Dhikr text setting, both modes | PASS | Screenshots: Arabic + transliteration on Salah and library |
+| P5-S8 | DOWN counts like START | PASS | Fixed in this phase (Phase 4 record corrected) |
+| P5-S9 | Continue entry | PASS | Screenshot |
+| P5-P1 | Arabic legible on the watch | PASS | Confirmed by developer |
+| P5-P2 | Long names fit | PASS | |
+
+Changes made during the phase: counter Arabic white on black replacing the pill (D12, developer's choices), Dhikr text setting (default Arabic only), "DHIKR LIBRARY" title, two-line resume caption then Continue entry (D13), DOWN fix, UI change rule agreed. Religious content: sources recorded; qualified review still required before release.

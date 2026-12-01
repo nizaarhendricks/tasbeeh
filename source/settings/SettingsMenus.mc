@@ -3,6 +3,7 @@ import Toybox.WatchUi;
 
 // Settings screens (native Menu2, as fenix users expect for settings).
 //   Settings
+//     Dhikr text    -> Arabic only / Arabic + transliteration
 //     Vibration     -> Silent / Subtle / Balanced / Full
 //     Milestones    -> Off / Every 10 / Every 33 / Every 100
 //     Preview vibration -> play each pattern
@@ -12,6 +13,8 @@ module SettingsMenus {
     function open() as Void {
         var settings = getApp().getSettings();
         var menu = new WatchUi.Menu2({ :title => Res.str(Rez.Strings.MenuSettings) });
+        menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.SettingDhikrText),
+            dhikrTextName(settings.getDhikrText()), :dhikrText, null));
         menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.SettingVibration),
             profileName(settings.getHapticProfile()), :vibration, null));
         menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.SettingMilestones),
@@ -20,6 +23,19 @@ module SettingsMenus {
         menu.addItem(new WatchUi.MenuItem(Res.str(Rez.Strings.SettingAbout),
             Lang.format(Res.str(Rez.Strings.AboutVersion), [Constants.APP_VERSION]), :about, null));
         WatchUi.pushView(menu, new SettingsMenuDelegate(), WatchUi.SLIDE_LEFT);
+    }
+
+    function dhikrTextMenu() as WatchUi.Menu2 {
+        var menu = new WatchUi.Menu2({ :title => Res.str(Rez.Strings.SettingDhikrText) });
+        var choices = SettingsChoices.dhikrTextModes();
+        for (var i = 0; i < choices.size(); i++) {
+            menu.addItem(new WatchUi.MenuItem(dhikrTextName(choices[i]), null, choices[i], null));
+        }
+        return menu;
+    }
+
+    function dhikrTextName(mode as Number) as String {
+        return Res.str((mode == DhikrText.ARABIC_AND_LATIN) ? Rez.Strings.TextArabicLatin : Rez.Strings.TextArabicOnly);
     }
 
     function profileMenu() as WatchUi.Menu2 {
@@ -90,26 +106,28 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as MenuItem) as Void {
         var id = item.getId();
-        if (id == :vibration) {
-            WatchUi.pushView(SettingsMenus.profileMenu(), new SettingChoiceDelegate(item, true), WatchUi.SLIDE_LEFT);
+        if (id == :dhikrText) {
+            WatchUi.pushView(SettingsMenus.dhikrTextMenu(), new SettingChoiceDelegate(item, :dhikrText), WatchUi.SLIDE_LEFT);
+        } else if (id == :vibration) {
+            WatchUi.pushView(SettingsMenus.profileMenu(), new SettingChoiceDelegate(item, :vibration), WatchUi.SLIDE_LEFT);
         } else if (id == :milestones) {
-            WatchUi.pushView(SettingsMenus.milestoneMenu(), new SettingChoiceDelegate(item, false), WatchUi.SLIDE_LEFT);
+            WatchUi.pushView(SettingsMenus.milestoneMenu(), new SettingChoiceDelegate(item, :milestones), WatchUi.SLIDE_LEFT);
         } else if (id == :preview) {
             WatchUi.pushView(SettingsMenus.previewMenu(), new PreviewDelegate(), WatchUi.SLIDE_LEFT);
         }
     }
 }
 
-// Applies a profile or milestone choice and updates the parent item's
-// sub-label; shows "Not saved" there if storing the setting failed.
+// Applies a Dhikr text, vibration or milestone choice and updates the
+// parent item's sub-label; shows "Not saved" there if storing it failed.
 class SettingChoiceDelegate extends WatchUi.Menu2InputDelegate {
     private var _parentItem as MenuItem;
-    private var _isProfile as Boolean;
+    private var _setting as Symbol;
 
-    function initialize(parentItem as MenuItem, isProfile as Boolean) {
+    function initialize(parentItem as MenuItem, setting as Symbol) {
         Menu2InputDelegate.initialize();
         _parentItem = parentItem;
-        _isProfile = isProfile;
+        _setting = setting;
     }
 
     function onSelect(item as MenuItem) as Void {
@@ -120,7 +138,10 @@ class SettingChoiceDelegate extends WatchUi.Menu2InputDelegate {
         var settings = getApp().getSettings();
         var saved;
         var label;
-        if (_isProfile) {
+        if (_setting == :dhikrText) {
+            saved = settings.setDhikrText(value as Number);
+            label = SettingsMenus.dhikrTextName(settings.getDhikrText());
+        } else if (_setting == :vibration) {
             saved = settings.setHapticProfile(value as Number);
             label = SettingsMenus.profileName(settings.getHapticProfile());
         } else {

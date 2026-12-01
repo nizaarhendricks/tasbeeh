@@ -14,7 +14,7 @@ Nothing is listed as supported until it has passed runtime testing.
 | Input | Buttons only; LIGHT unavailable; menu = hold UP | Garmin input model |
 | Vibration | `Attention.vibrate`, max 8 `VibeProfile`s per call; patterns use at most 5; duty-cycle effect to be confirmed (P4-P2) | API docs; physical test in Phase 4 |
 | Storage | Docs conflict: 32 KB per value vs 8 KB per value / 128 KB total. Designed to the stricter figures | API docs vs Core Topics |
-| Arabic | High risk; simulator cannot verify | Developer forum reports |
+| Arabic | Shown as pre-rendered images (correct shaping); legible on the physical watch (Phase 5) | Physical test |
 | App memory used | ~14.6 kB at Phase 1 | Simulator status bar |
 | Status | In development; runs on the physical watch since Phase 4; vibration confirmed | |
 

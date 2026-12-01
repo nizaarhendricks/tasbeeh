@@ -12,6 +12,7 @@ module Navigator {
     const DEST_GOALS       = 4;
     const DEST_HISTORY     = 5;
     const DEST_SETTINGS    = 6;
+    const DEST_CONTINUE    = 7;   // shown on Home only while a session is open (D13)
 
     // Order of entries on the Home screen. Counting comes first so the user
     // can start within two interactions of launching the app.
@@ -47,6 +48,10 @@ module Navigator {
     }
 
     function open(dest as Number) as Void {
+        if (dest == DEST_CONTINUE) {
+            openContinue();
+            return;
+        }
         if (dest == DEST_QUICK_COUNT) {
             openCounter(Constants.SESSION_QUICK, false);
             return;
@@ -59,6 +64,11 @@ module Navigator {
             SettingsMenus.open();
             return;
         }
+        if (dest == DEST_LIBRARY) {
+            var view = new LibraryView(getApp().getLibrary());
+            WatchUi.pushView(view, new LibraryDelegate(view), WatchUi.SLIDE_LEFT);
+            return;
+        }
         WatchUi.pushView(
             new ModulePendingView(titleFor(dest), plannedPhaseFor(dest)),
             new ModulePendingDelegate(),
@@ -66,24 +76,38 @@ module Navigator {
         );
     }
 
-    // Opens a counter. If a session of the other kind has counts, asks first
-    // (D3); an empty one is simply dropped. `replace` swaps out the current
-    // screen (used from menus and the completion screen) instead of stacking.
+    // Opens Quick Count (resuming any Quick Count session) or Salah Tasbeeh.
     function openCounter(kind as Number, replace as Boolean) as Void {
+        openRequest(kind, null, replace);
+    }
+
+    // Opens Quick Count for a library Dhikr, with that Dhikr's target.
+    function openDhikr(dhikrId as String, replace as Boolean) as Void {
+        openRequest(Constants.SESSION_QUICK, dhikrId, replace);
+    }
+
+    // If a different session has counts, asks first (D3); an empty one is
+    // simply dropped. `replace` swaps out the current screen (used from menus
+    // and the completion screen) instead of stacking a new one.
+    function openRequest(kind as Number, dhikrId as String?, replace as Boolean) as Void {
         var app = getApp();
         var counting = app.getCountingService();
         var active = counting.getSession();
-        if (active != null && active.kind != kind) {
+        if (active != null && counting.differsFrom(kind, dhikrId)) {
             if (active.count > 0) {
                 if (replace) {
                     WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
                 }
-                CounterMenus.openConflict(counting, active, kind);
+                CounterMenus.openConflict(counting, active, kind, dhikrId);
                 return;
             }
             counting.discardIfEmpty();
         }
-        counting.startOrResume(kind);
+        if (dhikrId != null) {
+            counting.startQuickWith(dhikrId, app.getLibrary().targetFor(dhikrId));
+        } else {
+            counting.startOrResume(kind);
+        }
 
         if (kind == Constants.SESSION_SALAH) {
             var salah = app.getSalahService();
@@ -102,6 +126,19 @@ module Navigator {
             } else {
                 WatchUi.pushView(quickView, quickDelegate, WatchUi.SLIDE_LEFT);
             }
+        }
+    }
+
+    // Resumes the open session exactly where it was.
+    function openContinue() as Void {
+        var session = getApp().getCountingService().getSession();
+        if (session == null) {
+            return;
+        }
+        if (session.kind == Constants.SESSION_QUICK && session.dhikrId.length() > 0) {
+            openDhikr(session.dhikrId, false);
+        } else {
+            openCounter(session.kind, false);
         }
     }
 

@@ -1,0 +1,20 @@
+<settings>
+    <setting propertyKey="@Properties.custom1Name" title="@Strings.SettingCustom1Name">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.custom1Target" title="@Strings.SettingCustom1Target">
+        <settingConfig type="numeric" min="1" max="99999"/>
+    </setting>
+    <setting propertyKey="@Properties.custom2Name" title="@Strings.SettingCustom2Name">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.custom2Target" title="@Strings.SettingCustom2Target">
+        <settingConfig type="numeric" min="1" max="99999"/>
+    </setting>
+    <setting propertyKey="@Properties.custom3Name" title="@Strings.SettingCustom3Name">
+        <settingConfig type="alphaNumeric" maxLength="24"/>
+    </setting>
+    <setting propertyKey="@Properties.custom3Target" title="@Strings.SettingCustom3Target">
+        <settingConfig type="numeric" min="1" max="99999"/>
+    </setting>
+</settings>
