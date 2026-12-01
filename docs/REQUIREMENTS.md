@@ -7,7 +7,7 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 | Module | Phase | Status |
 |---|---|---|
 | Home and navigation | 1 | Complete (simulator verified) |
-| Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Not started |
+| Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Implemented, awaiting verification |
 | Salah Tasbeeh 33/33/33 | 3 | Not started |
 | Haptic system and settings | 4 | Not started |
 | Dhikr Library | 5 | Not started |

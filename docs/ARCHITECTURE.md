@@ -30,15 +30,34 @@
 | `ui/DrawingUtils.mc` | Progress ring, scroll dots, font fitting, geometry |
 | `utils/NumberUtils.mc`, `DateUtils.mc`, `Constants.mc` | Helpers |
 
+## Phase 2 files
+
+| File | Purpose |
+|---|---|
+| `services/CountingService.mc` | All count operations, pause, targets, reset/end, durability, duration |
+| `services/SessionRecoveryService.mc` | Restores, de-duplicates or quarantines the active session at start-up |
+| `models/DhikrSession.mc` | Session model with per-day buckets; `DhikrSessionCodec` validates stored data |
+| `models/TargetEditor.mc` | Digit-by-digit custom target entry (pure logic) |
+| `storage/StorageBackend.mc` | Wraps `Application.Storage`; turns exceptions into `false` |
+| `storage/StorageManager.mc` | Keys, schema check, active session, chunked completed records |
+| `utils/Clock.mc` | Time and local date keys; replaced by `TestClock` in tests |
+| `utils/Log.mc`, `ui/Res.mc` | Debug-only logging; resource string loading |
+| `views/QuickCountView.mc`, `views/CustomTargetView.mc` | Counter and custom target screens |
+| `delegates/QuickCountDelegate.mc`, `delegates/CounterMenuDelegates.mc` | Counter input, menus, reset confirmation, target editor input |
+| `navigation/CounterMenus.mc` | Builds the counter menus (native Menu2) |
+| `tests/TestDoubles.mc` | `MemoryStorageBackend`, `TestClock`, `CountingFixture`, `TestData` |
+
+Services are created once in `TasbeehApp.onStart` and reached through `getApp()`. Views read state; delegates call service methods; only services write to storage.
+
 ## Input model (fēnix 6 Pro)
 
 | Button | Home | Counters (Phase 2+) |
 |---|---|---|
-| START | Open selected | Increment |
+| START | Open selected | Count (resume if paused) |
 | UP | Previous entry | Undo |
-| DOWN | Next entry | Context / stats |
-| Hold UP | Settings | Menu |
-| BACK | Exit app | Pause / save and exit |
+| DOWN | Next entry | Reserved: statistics shortcut (Phase 6) |
+| Hold UP | Settings | Counter menu |
+| BACK | Exit app | Leave; session kept for resuming |
 | LIGHT | Not available to apps | — |
 
 ## Rendering

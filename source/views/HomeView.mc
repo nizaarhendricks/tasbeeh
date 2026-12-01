@@ -5,12 +5,14 @@ import Toybox.WatchUi;
 
 // Home screen: app identity and date at the top, then a vertical carousel of
 // destinations with the selected entry centred in an emerald pill. The area
-// below the carousel is reserved for today's progress (Phases 6-7).
+// below the carousel shows a resume prompt when a session is open, and will
+// also hold today's progress (Phases 6-7).
 class HomeView extends WatchUi.View {
     private var _items as Array<Number>;
     private var _labels as Array<String>;
     private var _title as String;
     private var _dateLabel as String = "";
+    private var _resumeLabel as String = "";
     private var _selected as Number = 0;
     private var _metrics as LayoutMetrics? = null;
     private var _selectedFont as FontType = Graphics.FONT_MEDIUM;
@@ -46,6 +48,12 @@ class HomeView extends WatchUi.View {
 
     function onShow() as Void {
         _dateLabel = DateUtils.formatHeaderDate(Time.now());
+        _resumeLabel = "";
+        var session = getApp().getCountingService().getSession();
+        if (session != null && session.count > 0) {
+            var format = Res.str(session.isPaused() ? Rez.Strings.CaptionPaused : Rez.Strings.CaptionResume);
+            _resumeLabel = Lang.format(format, [NumberUtils.formatThousands(session.count)]);
+        }
     }
 
     function moveSelection(delta as Number) as Void {
@@ -68,6 +76,10 @@ class HomeView extends WatchUi.View {
         drawHeader(dc, m);
         drawCarousel(dc, m);
         DrawingUtils.drawScrollDots(dc, m, _items.size(), _selected);
+        if (_resumeLabel.length() > 0) {
+            dc.setColor(Theme.COLOR_EMERALD, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(m.centerX, m.pctHeight(84), Theme.FONT_CAPTION, _resumeLabel, Theme.JUSTIFY_CENTER);
+        }
     }
 
     private function drawHeader(dc as Dc, m as LayoutMetrics) as Void {

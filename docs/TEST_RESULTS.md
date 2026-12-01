@@ -21,3 +21,11 @@ Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5), bu
 Fix applied during the phase: selected Home entry now uses one font for all labels (no size change while scrolling); neighbour entries use a smaller font.
 
 Memory baseline (simulator status bar): ~14.6 kB used of ~1,375 kB.
+
+## Phase 2 — pending
+
+| ID | Result | Notes |
+|---|---|---|
+| Unit tests (38) | Pending | |
+| Build | Pending | |
+| P2-M1..M10 | Pending | |

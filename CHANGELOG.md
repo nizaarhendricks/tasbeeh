@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — unreleased (Phase 2: Quick Count)
+- Quick Count screen: large count, progress ring, target lines, paused state, "Not saved" warning.
+- Buttons: START count (or resume), UP undo, hold UP menu, BACK leave (session kept). DOWN reserved for Phase 6.
+- Counter menu: pause/resume, target (none, 33, 100, 300, 500, 1,000, custom 1–99,999), reset with confirmation, end session.
+- CountingService: single active session (D3), per-day buckets (D2), undo, pause, limits, duration of visible running time.
+- Persistence: active session saved on every count (D5); completed sessions in monthly chunks of 16; schema version 1.
+- Recovery: interrupted session restored exactly; finalised-but-not-cleared sessions de-duplicated; unreadable data quarantined.
+- Home shows "Quick Count: N" / "Paused: N" when a session can be resumed.
+- 30 new unit tests (38 total) with in-memory storage and a controllable clock.
+
 ## 0.1.0 — unreleased (Phase 1: foundation)
 - Project created for fēnix 6 Pro, Connect IQ SDK 9.3.0, min API 3.2.0.
 - Home screen with destination carousel, date header and scroll indicator.

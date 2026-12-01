@@ -47,6 +47,12 @@ module Navigator {
     }
 
     function open(dest as Number) as Void {
+        if (dest == DEST_QUICK_COUNT) {
+            var service = getApp().getCountingService();
+            service.startOrResumeQuick();
+            WatchUi.pushView(new QuickCountView(service), new QuickCountDelegate(service), WatchUi.SLIDE_LEFT);
+            return;
+        }
         WatchUi.pushView(
             new ModulePendingView(titleFor(dest), plannedPhaseFor(dest)),
             new ModulePendingDelegate(),
