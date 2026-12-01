@@ -3,8 +3,8 @@ import Toybox.WatchUi;
 
 // fenix 6 Pro mapping on the counter:
 //   START    count (or resume, when paused)
+//   DOWN     count too, so presses can be shared between two buttons (D11)
 //   UP       undo
-//   DOWN     reserved for the statistics shortcut (Phase 6); does nothing yet
 //   hold UP  counter menu: pause/resume, target, reset, end session
 //   BACK     leave; the session stays saved and can be resumed from Home
 class QuickCountDelegate extends WatchUi.BehaviorDelegate {
@@ -16,21 +16,38 @@ class QuickCountDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
+        return countPress();
+    }
+
+    // The DOWN button itself (not "next page"), so a swipe on touchscreen
+    // watches never adds a count.
+    function onKey(keyEvent as KeyEvent) as Boolean {
+        if (keyEvent.getKey() == WatchUi.KEY_DOWN) {
+            return countPress();
+        }
+        return false;
+    }
+
+    private function countPress() as Boolean {
+        var haptics = getApp().getHaptics();
         if (_service.isPaused()) {
             _service.resume();
+            haptics.onResumed();
         } else {
-            _service.increment();
+            var result = _service.increment();
+            haptics.onCount(result, _service.getCount());
         }
         WatchUi.requestUpdate();
         return true;
     }
 
     function onPreviousPage() as Boolean {
-        _service.undo();
+        getApp().getHaptics().onUndo(_service.undo());
         WatchUi.requestUpdate();
         return true;
     }
 
+    // Swipe up on touchscreen watches: ignored on the counter.
     function onNextPage() as Boolean {
         return true;
     }

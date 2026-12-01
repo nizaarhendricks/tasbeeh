@@ -66,4 +66,30 @@ Manual simulator checks:
 | P3-M9 | With Quick Count at 18, open Salah Tasbeeh: "In progress" menu; Resume returns to Quick Count; "Save, start new" opens Salah |
 | P3-M10 | Quick Count still looks and behaves as in Phase 2 (shared renderer) |
 
+## Phase 4
+
+Unit tests (13 new, 74 total) in `tests/HapticTests.mc`: pattern limits (1–8 steps, duty 0–100, starts and ends on a pulse); every event has a distinct rhythm; Tasbeeh complete is longest and highest priority; profile matrix; count/undo result mapping incl. milestones; completion not cut off by counts; completion interrupts a count; Silent and the watch setting respected, preview ignores profile; vibration failure never interrupts counting; counting works with vibration off; settings defaults and persistence; invalid settings rejected; settings save failure reported.
+
+Simulator checks:
+
+| ID | Check |
+|---|---|
+| P4-S1 | Settings opens from Home (Settings entry and hold UP): Vibration "Full", Milestones "Every 10", Preview, About "Version 0.4.0" |
+| P4-S2 | Change Vibration to Subtle and Milestones to Every 33; sub-labels update; still set after closing and reopening the simulator |
+| P4-S3 | Counting, Salah and undo behave exactly as before |
+
+Physical fēnix 6 Pro checks (the simulator cannot vibrate):
+
+| ID | Check |
+|---|---|
+| P4-P1 | App installs and opens on the watch |
+| P4-P2 | Preview vibration: each of the 7 patterns can be felt and told apart |
+| P4-P3 | Quick Count, Full: tick per count, double tick at 10, 20…; long pulse at target |
+| P4-P4 | Salah, Full: long pulse at 33 and 66; long-short-long at 99 |
+| P4-P5 | Undo gives a faint double tick; UP at 0 gives the error buzz |
+| P4-P6 | Silent: no vibration at all; Subtle: only stage/target/complete |
+| P4-P7 | Watch vibration turned off in system settings: app does not vibrate; counting unaffected |
+| P4-P8 | Fast counting (several presses per second) feels clean, no backlog of vibrations |
+| P4-P9 | DOWN counts like START on Quick Count and Salah (same vibration); DOWN still scrolls on Home and changes digits in the target editor |
+
 Later phases add the full matrices from the instructions (counter, Salah, statistics, goals, persistence, device).

@@ -55,6 +55,10 @@ module Navigator {
             openCounter(Constants.SESSION_SALAH, false);
             return;
         }
+        if (dest == DEST_SETTINGS) {
+            SettingsMenus.open();
+            return;
+        }
         WatchUi.pushView(
             new ModulePendingView(titleFor(dest), plannedPhaseFor(dest)),
             new ModulePendingDelegate(),
