@@ -105,6 +105,7 @@ Simulator checks:
 | P5-S3 | BACK to Home: caption "Astaghfirullah: N"; Quick Count entry resumes it |
 | P5-S4 | With Astaghfirullah counts, START another Dhikr: "In progress" menu; "Save, start new" opens the new Dhikr |
 | P5-S5 | Hold UP in library → Target → 300: chip "TARGET 300"; "Use default target" appears and restores 100 |
+| P5-S9 | With a session open: Home opens on "Continue" with the name and progress below; START resumes it (Quick Count, library Dhikr, Salah). Scrolling to other entries hides the two lines. After End session, Continue disappears and Home looks as before |
 | P5-S8 | DOWN counts like START on Quick Count, library Dhikr and Salah Tasbeeh (simulator and watch) |
 | P5-S7 | Settings → Dhikr text: default "Arabic only". Library shows Arabic alone; Quick Count and Salah show dome, "QUICK COUNT"/"SALAH TASBEEH" and the Arabic in the green pill; count clear of "of 33". Switch to "Arabic + transliteration": the title shows the transliteration; library adds transliteration and meaning |
 | P5-S6 | Simulator settings editor: custom1Name "Ya Latif", target 129 → entry appears at the end, "Custom (phone settings)" |

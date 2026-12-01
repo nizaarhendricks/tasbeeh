@@ -11,6 +11,7 @@
 - Fix: DOWN now counts on button-only watches (the system delivers it as "next page"; the 0.4.0 handler never ran).
 - Library: meanings wrap less and no longer touch the target chip; Dhikr menu has a short title.
 - Setting "Dhikr text": Arabic only (default) or Arabic + transliteration (D12). Counters keep the dome and gold title; the name pill is replaced by the Dhikr in Arabic, white on black like the library (dimmed set when paused); the transliteration appears as a small grey line under it when chosen. A Dhikr started from the library is titled "DHIKR LIBRARY".
+- Home: "Continue" entry, first and selected while a session is open (D13).
 - Home shows an open session on two lines: the full Dhikr name, then its progress ("4 of 100", "45 of 99", "Paused: 18").
 
 ## 0.4.0 — unreleased (Phase 4: Haptics)

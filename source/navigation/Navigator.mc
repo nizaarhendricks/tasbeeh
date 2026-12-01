@@ -12,6 +12,7 @@ module Navigator {
     const DEST_GOALS       = 4;
     const DEST_HISTORY     = 5;
     const DEST_SETTINGS    = 6;
+    const DEST_CONTINUE    = 7;   // shown on Home only while a session is open (D13)
 
     // Order of entries on the Home screen. Counting comes first so the user
     // can start within two interactions of launching the app.
@@ -47,6 +48,10 @@ module Navigator {
     }
 
     function open(dest as Number) as Void {
+        if (dest == DEST_CONTINUE) {
+            openContinue();
+            return;
+        }
         if (dest == DEST_QUICK_COUNT) {
             openCounter(Constants.SESSION_QUICK, false);
             return;
@@ -121,6 +126,19 @@ module Navigator {
             } else {
                 WatchUi.pushView(quickView, quickDelegate, WatchUi.SLIDE_LEFT);
             }
+        }
+    }
+
+    // Resumes the open session exactly where it was.
+    function openContinue() as Void {
+        var session = getApp().getCountingService().getSession();
+        if (session == null) {
+            return;
+        }
+        if (session.kind == Constants.SESSION_QUICK && session.dhikrId.length() > 0) {
+            openDhikr(session.dhikrId, false);
+        } else {
+            openCounter(session.kind, false);
         }
     }
 

@@ -4,12 +4,16 @@ import Toybox.Time;
 import Toybox.WatchUi;
 
 // Home screen: app identity and date at the top, then a vertical carousel of
-// destinations with the selected entry centred in an emerald pill. The area
-// below the carousel shows a resume prompt when a session is open, and will
-// also hold today's progress (Phases 6-7).
+// destinations with the selected entry centred in an emerald pill.
+// When a session is open, a "Continue" entry is added first and selected
+// (D13); while it is selected, two lines below the list say what continues.
 class HomeView extends WatchUi.View {
+    private var _baseItems as Array<Number>;
+    private var _baseLabels as Array<String>;
+    private var _continueLabel as String;
     private var _items as Array<Number>;
     private var _labels as Array<String>;
+    private var _hasContinue as Boolean = false;
     private var _title as String;
     private var _dateLabel as String = "";
     private var _resumeName as String = "";
@@ -20,11 +24,14 @@ class HomeView extends WatchUi.View {
 
     function initialize() {
         View.initialize();
-        _items = Navigator.homeDestinations();
-        _labels = [] as Array<String>;
-        for (var i = 0; i < _items.size(); i++) {
-            _labels.add(Navigator.titleFor(_items[i]));
+        _baseItems = Navigator.homeDestinations();
+        _baseLabels = [] as Array<String>;
+        for (var i = 0; i < _baseItems.size(); i++) {
+            _baseLabels.add(Navigator.titleFor(_baseItems[i]));
         }
+        _continueLabel = Res.str(Rez.Strings.MenuContinue);
+        _items = _baseItems;
+        _labels = _baseLabels;
         _title = (WatchUi.loadResource(Rez.Strings.AppName) as String).toUpper();
     }
 
@@ -37,7 +44,10 @@ class HomeView extends WatchUi.View {
     private function prepareLayout(dc as Dc) as LayoutMetrics {
         var m = new LayoutMetrics(dc);
         _metrics = m;
-        _selectedFont = DrawingUtils.pickFontFittingAll(dc, _labels,
+        var allLabels = [] as Array<String>;
+        allLabels.addAll(_baseLabels);
+        allLabels.add(_continueLabel);
+        _selectedFont = DrawingUtils.pickFontFittingAll(dc, allLabels,
             [Theme.FONT_ITEM_SELECTED, Theme.FONT_ITEM, Theme.FONT_ITEM_NEIGHBOUR] as Array<FontType>,
             pillWidth(m) - m.pctWidth(8));
         return m;
@@ -52,6 +62,22 @@ class HomeView extends WatchUi.View {
         _resumeName = "";
         _resumeDetail = "";
         var session = getApp().getCountingService().getSession();
+        var hasContinue = session != null && session.count > 0;
+        if (hasContinue != _hasContinue) {
+            // Continue appeared or went away: rebuild the list and select its
+            // first entry (Continue when present).
+            _hasContinue = hasContinue;
+            if (hasContinue) {
+                _items = [Navigator.DEST_CONTINUE] as Array<Number>;
+                _items.addAll(_baseItems);
+                _labels = [_continueLabel] as Array<String>;
+                _labels.addAll(_baseLabels);
+            } else {
+                _items = _baseItems;
+                _labels = _baseLabels;
+            }
+            _selected = 0;
+        }
         if (session != null && session.count > 0) {
             // Two lines: the full name, then the progress.
             _resumeName = CounterMenus.sessionName(session);
@@ -80,7 +106,8 @@ class HomeView extends WatchUi.View {
         drawHeader(dc, m);
         drawCarousel(dc, m);
         DrawingUtils.drawScrollDots(dc, m, _items.size(), _selected);
-        if (_resumeName.length() > 0) {
+        // What Continue will open, shown while Continue is selected.
+        if (_resumeName.length() > 0 && _items[_selected] == Navigator.DEST_CONTINUE) {
             drawResumeCaption(dc, m);
         }
     }

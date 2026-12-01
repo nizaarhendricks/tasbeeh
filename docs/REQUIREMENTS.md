@@ -36,6 +36,8 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 
 - **D12 — Dhikr text (Phase 5 testing):** Setting "Dhikr text": **Arabic only** (default) or **Arabic + transliteration**. Counters keep the reference layout (dome, gold title "SALAH TASBEEH" / "QUICK COUNT", count, goal, chip); in place of the name pill they show the Dhikr **in Arabic, white on black, like the library** (approved by the developer). A built-in Dhikr counted from the library is titled "DHIKR LIBRARY"; free Quick Count keeps "QUICK COUNT". Arabic + transliteration adds a small grey transliteration line under the Arabic, and the count uses one font size smaller to keep its spacing. The library shows the Arabic alone (Arabic only) or with transliteration and meaning. Custom Dhikr (no Arabic), the Home caption and menus always use the transliteration.
 
+- **D13 — Continue on Home (Phase 5):** While a session has counts, Home shows a "Continue" entry first and selects it, so opening the app and pressing START resumes exactly where you were. The two caption lines (name, progress) show only while Continue is selected. When the session ends, Home returns to the approved list. Opening straight into a session is not the default (possible Phase 8 setting).
+
 ## Corrections to the PDF specification
 
 - **Undo across stages (§4.1):** Undoing at 0/33 immediately after a transition (i.e. undoing the 33rd count) returns to the previous stage at 32/33.

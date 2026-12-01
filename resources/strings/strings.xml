@@ -8,6 +8,7 @@
     <string id="MenuGoals">Goals</string>
     <string id="MenuHistory">History</string>
     <string id="MenuSettings">Settings</string>
+    <string id="MenuContinue">Continue</string>
 
     <!-- Home -->
     <string id="CaptionPaused">Paused: $1$</string>
