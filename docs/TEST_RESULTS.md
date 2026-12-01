@@ -79,11 +79,24 @@ Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5) and
 
 Changes made during the phase: DOWN also counts (D11); install instructions require eject; roadmap created with tap-to-count and ring clicker as nice-to-haves.
 
-## Phase 5 — pending
+## Phase 5 — 1 December 2026 — PASSED
 
-| ID | Result | Notes |
-|---|---|---|
-| Build | Pending | |
-| Unit tests (86) | Pending | |
-| P5-S1..S6 | Pending | |
-| P5-P1..P2 (physical) | Pending | |
+Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5) and physical fēnix 6 Pro. Build 0.5.0 (fix9).
+
+| ID | Test | Result | Notes |
+|---|---|---|---|
+| Build | fenix6pro | PASS | No warnings |
+| Unit | 86 tests | PASS (86/86) | 12 new; all earlier tests pass |
+| P5-S1 | Library browsing, Arabic, meaning, target | PASS | Screenshots of all 7 entries |
+| P5-S2 | Counting a library Dhikr | PASS | Title "DHIKR LIBRARY" (developer's choice) |
+| P5-S3 | Home caption / Continue | PASS | Superseded by D13 "Continue" entry |
+| P5-S4 | "Save, start new" between Dhikr | PASS | Confirmed by developer |
+| P5-S5 | Per-Dhikr target and default | PASS | |
+| P5-S6 | Custom Dhikr (simulator settings editor) | PASS | Confirmed by developer; phone settings need a store install |
+| P5-S7 | Dhikr text setting, both modes | PASS | Screenshots: Arabic + transliteration on Salah and library |
+| P5-S8 | DOWN counts like START | PASS | Fixed in this phase (Phase 4 record corrected) |
+| P5-S9 | Continue entry | PASS | Screenshot |
+| P5-P1 | Arabic legible on the watch | PASS | Confirmed by developer |
+| P5-P2 | Long names fit | PASS | |
+
+Changes made during the phase: counter Arabic white on black replacing the pill (D12, developer's choices), Dhikr text setting (default Arabic only), "DHIKR LIBRARY" title, two-line resume caption then Continue entry (D13), DOWN fix, UI change rule agreed. Religious content: sources recorded; qualified review still required before release.

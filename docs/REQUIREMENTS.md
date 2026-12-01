@@ -10,7 +10,7 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 | Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Complete (simulator verified) |
 | Salah Tasbeeh 33/33/33 | 3 | Complete (simulator verified) |
 | Haptic system and settings | 4 | Complete (physically verified) |
-| Dhikr Library | 5 | Implemented, awaiting verification |
+| Dhikr Library | 5 | Complete (verified on watch; religious review pending) |
 | Statistics and history | 6 | Not started |
 | Goals and streaks | 7 | Not started |
 | UI/UX refinement | 8 | Not started |

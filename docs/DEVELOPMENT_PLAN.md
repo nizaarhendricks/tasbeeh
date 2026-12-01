@@ -13,8 +13,8 @@ Workflow per phase: Claude writes the code and docs → you build and test local
 | 2 | Quick Count, CountingService, persistence, recovery | Counter tests pass, survives app close | Complete (simulator) |
 | 3 | Salah Tasbeeh | 99-count, cross-stage undo, one completion record | Complete (simulator) |
 | 4 | Haptics | Correct events, silent mode, settings persist, physical test | Complete (simulator and physical fēnix 6 Pro) |
-| 5 | Dhikr Library | Verified entries, Arabic or fallback | In progress — branch `phase-5-dhikr-library`, awaiting build |
-| 6 | Statistics and history | Totals reconcile, boundaries correct | |
+| 5 | Dhikr Library | Verified entries, Arabic or fallback | Complete (simulator and physical watch; religious review pending before release) |
+| 6 | Statistics and history | Totals reconcile, boundaries correct | Next — awaiting approval |
 | 7 | Goals and streaks | Multi-goal, >100%, period resets | |
 | 8 | UI/UX refinement | No clipping, consistent design, scaffolding removed | |
 | 9 | Hardening and compatibility | Regression, memory, battery, device matrix | |

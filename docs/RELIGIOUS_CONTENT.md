@@ -33,4 +33,5 @@ Up to three custom entries (D6) come from the user's own phone settings. They sh
 
 | Date | Reviewer | Result |
 |---|---|---|
-| — | — | Pending |
+| 1 Dec 2026 | Developer (not a scholarly review) | Arabic rendering legible on the watch; wording unchanged |
+| — | Qualified reviewer | Pending — required before release |
