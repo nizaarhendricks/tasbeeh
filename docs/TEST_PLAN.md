@@ -47,4 +47,23 @@ Manual simulator checks:
 | P2-M9 | End session: returns Home; no resume caption |
 | P2-M10 | Open and leave without counting: no resume caption |
 
+## Phase 3
+
+Unit tests (20 new, 61 total) in `tests/SalahTasbeehTests.mc`: start state; first 33 → Alhamdulillah; second 33 → Allahu Akbar; full 99 saves exactly one completion record (phrases 33/33/33, duration); undo at 33 returns to 32/33; undo within a stage; undo at start; pause/resume; restart stage keeps recitations; restart session records progress; recovery restores exact stage and pause; recovery after restart stage; completion save failure retries without adding a count; midnight split across stages; Salah target fixed at 99; empty other-kind session discarded; active other-kind session never replaced; codec validates phrases and position; 0.2.0 Quick Count data still loads; duration formatting.
+
+Manual simulator checks:
+
+| ID | Check |
+|---|---|
+| P3-M1 | Open Salah Tasbeeh: pill SUBHANALLAH, 0, "of 33", "33 REMAINING", first stage dot white |
+| P3-M2 | At 33: pill ALHAMDULILLAH, 0, chip "33 REMAINING", first dot filled (D9) |
+| P3-M3 | UP right after the transition: back to SUBHANALLAH 32 |
+| P3-M4 | Restart stage (confirm): stage count to 0, same phrase |
+| P3-M5 | Pause: PAUSED, dimmed, pill outline grey |
+| P3-M6 | Count to 99: completion screen "TASBEEH COMPLETE", 99, time; START starts a new one; BACK goes Home |
+| P3-M7 | BACK mid-sequence: Home shows "Salah Tasbeeh: 45/99"; reopening resumes |
+| P3-M8 | Close the simulator mid-stage, reopen: same phrase and count |
+| P3-M9 | With Quick Count at 18, open Salah Tasbeeh: "In progress" menu; Resume returns to Quick Count; "Save, start new" opens Salah |
+| P3-M10 | Quick Count still looks and behaves as in Phase 2 (shared renderer) |
+
 Later phases add the full matrices from the instructions (counter, Salah, statistics, goals, persistence, device).

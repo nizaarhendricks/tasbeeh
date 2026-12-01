@@ -9,10 +9,15 @@ module CountResult {
     const LIMIT = 3;
     const NOTHING_TO_UNDO = 4;
     const NO_SESSION = 5;
+    const STAGE_COMPLETE = 6;
+    const SESSION_COMPLETE = 7;
+    const SAVE_FAILED = 8;
 }
 
-// Owns the single active session (decision D3). Every count change goes
-// through here; views only read state and call these methods.
+// Owns the single active session (decision D3), Quick Count or Salah Tasbeeh.
+// Every count change goes through here; views only read state and call
+// these methods. Salah sequence rules live in SalahTasbeehService, which
+// drives this service with phrase-aware calls.
 //
 // Durability (D5): the active session is written to storage on every accepted
 // count, so a crash cannot lose one. The active key exists only while the
@@ -30,6 +35,7 @@ class CountingService {
     private var _activeSince as Number? = null;
     private var _visible as Boolean = false;
     private var _saveFailed as Boolean = false;
+    private var _lastCompletedDuration as Number = 0;
 
     function initialize(store as StorageManager, clock as Clock, recovered as DhikrSession?) {
         _store = store;
@@ -48,9 +54,21 @@ class CountingService {
         return s != null && s.count > 0;
     }
 
+    // Position in the count (what the counter shows).
     function getCount() as Number {
         var s = _session;
+        return (s == null) ? 0 : s.position;
+    }
+
+    // Recitations in the session (what statistics use).
+    function getRecited() as Number {
+        var s = _session;
         return (s == null) ? 0 : s.count;
+    }
+
+    // Seconds of the most recently completed session, for the completion screen.
+    function getLastCompletedDuration() as Number {
+        return _lastCompletedDuration;
     }
 
     function getTarget() as Number {
@@ -60,10 +78,10 @@ class CountingService {
 
     function getRemaining() as Number {
         var s = _session;
-        if (s == null || s.target == 0 || s.count >= s.target) {
+        if (s == null || s.target == 0 || s.position >= s.target) {
             return 0;
         }
-        return s.target - s.count;
+        return s.target - s.position;
     }
 
     function getProgress() as Float {
@@ -71,7 +89,7 @@ class CountingService {
         if (s == null || s.target == 0) {
             return 0.0;
         }
-        return s.count.toFloat() / s.target.toFloat();
+        return s.position.toFloat() / s.target.toFloat();
     }
 
     function isPaused() as Boolean {
@@ -86,12 +104,29 @@ class CountingService {
 
     // ---- Session lifecycle ------------------------------------------------
 
-    // Opens Quick Count: resumes the active session, or starts a new one in
-    // memory. A new session is stored only once it has its first count.
+    // Opens a counter of the given kind: resumes the active session if it is
+    // that kind, or starts a new one in memory (stored once it has a count).
+    // Callers resolve a different-kind session first (see Navigator, D3).
+    function startOrResume(kind as Number) as Void {
+        if (_session != null) {
+            return;
+        }
+        var now = _clock.nowSeconds();
+        _session = newSession(kind, (kind == Constants.SESSION_SALAH) ? Constants.SALAH_DHIKR_ID : "",
+            (kind == Constants.SESSION_SALAH) ? Constants.SALAH_TOTAL : 0, now);
+    }
+
     function startOrResumeQuick() as Void {
-        if (_session == null) {
-            var now = _clock.nowSeconds();
-            _session = new DhikrSession(newId(now), Constants.SESSION_QUICK, "", 0, now);
+        startOrResume(Constants.SESSION_QUICK);
+    }
+
+    // Drops an active session that has no recitations (nothing to keep).
+    function discardIfEmpty() as Void {
+        var s = _session;
+        if (s != null && s.count == 0) {
+            _session = null;
+            _activeSince = null;
+            _saveFailed = !_store.clearActive();
         }
     }
 
@@ -134,6 +169,11 @@ class CountingService {
     // ---- Counting ---------------------------------------------------------
 
     function increment() as Number {
+        return incrementPhrase(-1);
+    }
+
+    // `phrase` is the Salah phrase index of this press, or -1 for none.
+    function incrementPhrase(phrase as Number) as Number {
         var s = _session;
         if (s == null) {
             return CountResult.NO_SESSION;
@@ -141,21 +181,26 @@ class CountingService {
         if (s.isPaused()) {
             return CountResult.PAUSED;
         }
-        if (s.count >= Constants.MAX_COUNT) {
+        if (s.count >= Constants.MAX_COUNT || s.position >= Constants.MAX_COUNT) {
             return CountResult.LIMIT;
         }
         var now = _clock.nowSeconds();
         foldTime(now);
-        s.addCount(_clock.dateKeyFor(now));
+        s.addCount(_clock.dateKeyFor(now), phrase);
         s.updatedSec = now;
         persist();
-        if (s.target > 0 && s.count == s.target) {
+        if (s.target > 0 && s.position == s.target) {
             return CountResult.TARGET_REACHED;
         }
         return CountResult.OK;
     }
 
     function undo() as Number {
+        return undoPhrase(-1);
+    }
+
+    // `phrase` is the Salah phrase index of the press being undone, or -1.
+    function undoPhrase(phrase as Number) as Number {
         var s = _session;
         if (s == null) {
             return CountResult.NO_SESSION;
@@ -163,7 +208,7 @@ class CountingService {
         if (s.isPaused()) {
             return CountResult.PAUSED;
         }
-        if (!s.removeCount()) {
+        if (!s.removeCount(phrase)) {
             return CountResult.NOTHING_TO_UNDO;
         }
         var now = _clock.nowSeconds();
@@ -206,13 +251,43 @@ class CountingService {
         }
     }
 
+    // Moves the position back by `steps` without removing recitations
+    // (Salah "restart stage", D1).
+    function rewind(steps as Number) as Boolean {
+        var s = _session;
+        if (s == null || steps <= 0) {
+            return false;
+        }
+        s.rewind(steps);
+        s.updatedSec = _clock.nowSeconds();
+        persist();
+        return true;
+    }
+
+    // Saves the session as completed (Salah Tasbeeh at 99) and closes it.
+    // Returns false if saving failed; the session then stays open so the
+    // completion can be retried and nothing is lost.
+    function complete() as Boolean {
+        var s = _session;
+        if (s == null) {
+            return false;
+        }
+        if (!finalize(Constants.END_COMPLETED)) {
+            return false;
+        }
+        _lastCompletedDuration = s.durationSec;
+        _session = null;
+        _activeSince = null;
+        return true;
+    }
+
     // Sets a new target (0 = none) and starts a fresh count (D7). Counts so
     // far are saved as a completed record first. Choosing the current target
     // again changes nothing. Returns false for values outside 0..MAX_TARGET,
     // or if saving the previous counts failed (the session is then unchanged).
     function setTarget(newTarget as Number) as Boolean {
         var s = _session;
-        if (s == null || newTarget < 0 || newTarget > Constants.MAX_TARGET) {
+        if (s == null || s.kind != Constants.SESSION_QUICK || newTarget < 0 || newTarget > Constants.MAX_TARGET) {
             return false;
         }
         if (newTarget == s.target) {
@@ -269,9 +344,13 @@ class CountingService {
             return false;
         }
         var now = _clock.nowSeconds();
-        _session = new DhikrSession(newId(now), s.kind, s.dhikrId, target, now);
+        _session = newSession(s.kind, s.dhikrId, target, now);
         _activeSince = _visible ? now : null;
         return true;
+    }
+
+    private function newSession(kind as Number, dhikrId as String, target as Number, now as Number) as DhikrSession {
+        return new DhikrSession(newId(now), kind, dhikrId, target, now);
     }
 
     private function finalize(reason as Number) as Boolean {

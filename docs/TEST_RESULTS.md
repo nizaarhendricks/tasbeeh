@@ -43,3 +43,24 @@ Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5), bu
 
 Changes made during the phase: D7 (new target restarts the count), counter redesign to the approved reference.
 Observations for Phase 8: dome icon reads as a cloche at 28 px; reached chip close to ring edge; no-target track ring heavy.
+
+## Phase 3 — 1 December 2026 — PASSED
+
+Environment: Connect IQ SDK 9.3.0 (Linux), simulator `fenix6pro` (API 3.4.5), build 0.3.0 (fix2). Physical-device testing: not performed in this phase.
+
+| ID | Test | Result | Notes |
+|---|---|---|---|
+| Build | fenix6pro | PASS | No warnings, first build |
+| Unit | 61 tests | PASS (61/61) | 20 new Salah tests; all Phase 1–2 tests still pass |
+| P3-M1 | Start screen | PASS | Screenshot |
+| P3-M2 | Transition to Alhamdulillah | PASS | Stage-complete chip removed (D9); chip overflow fixed generally |
+| P3-M3 | Undo across stage | PASS | Back to SubhanAllah 32 |
+| P3-M4 | Restart stage | PASS | |
+| P3-M5 | Pause | PASS after fix | Pill fill now dims too |
+| P3-M6 | Completion at 99 | PASS | Time 2:57 shown |
+| P3-M7 | Home caption | PASS | "Salah Tasbeeh: 48/99" |
+| P3-M8 | Recovery after closing simulator | PASS | |
+| P3-M9 | D3 prompt | PASS | "In progress" menu; "Save, start new" opens fresh Quick Count at 0 |
+| P3-M10 | Quick Count unchanged | PASS | Counts normally with shared renderer |
+
+Changes made during the phase: chip overflow fix, paused pill dims fully, stage-complete chip removed (D9).

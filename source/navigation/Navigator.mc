@@ -48,9 +48,11 @@ module Navigator {
 
     function open(dest as Number) as Void {
         if (dest == DEST_QUICK_COUNT) {
-            var service = getApp().getCountingService();
-            service.startOrResumeQuick();
-            WatchUi.pushView(new QuickCountView(service), new QuickCountDelegate(service), WatchUi.SLIDE_LEFT);
+            openCounter(Constants.SESSION_QUICK, false);
+            return;
+        }
+        if (dest == DEST_SALAH) {
+            openCounter(Constants.SESSION_SALAH, false);
             return;
         }
         WatchUi.pushView(
@@ -58,5 +60,49 @@ module Navigator {
             new ModulePendingDelegate(),
             WatchUi.SLIDE_LEFT
         );
+    }
+
+    // Opens a counter. If a session of the other kind has counts, asks first
+    // (D3); an empty one is simply dropped. `replace` swaps out the current
+    // screen (used from menus and the completion screen) instead of stacking.
+    function openCounter(kind as Number, replace as Boolean) as Void {
+        var app = getApp();
+        var counting = app.getCountingService();
+        var active = counting.getSession();
+        if (active != null && active.kind != kind) {
+            if (active.count > 0) {
+                if (replace) {
+                    WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
+                }
+                CounterMenus.openConflict(counting, active, kind);
+                return;
+            }
+            counting.discardIfEmpty();
+        }
+        counting.startOrResume(kind);
+
+        if (kind == Constants.SESSION_SALAH) {
+            var salah = app.getSalahService();
+            var salahView = new SalahTasbeehView(salah, counting);
+            var salahDelegate = new SalahTasbeehDelegate(salah, counting);
+            if (replace) {
+                WatchUi.switchToView(salahView, salahDelegate, WatchUi.SLIDE_LEFT);
+            } else {
+                WatchUi.pushView(salahView, salahDelegate, WatchUi.SLIDE_LEFT);
+            }
+        } else {
+            var quickView = new QuickCountView(counting);
+            var quickDelegate = new QuickCountDelegate(counting);
+            if (replace) {
+                WatchUi.switchToView(quickView, quickDelegate, WatchUi.SLIDE_LEFT);
+            } else {
+                WatchUi.pushView(quickView, quickDelegate, WatchUi.SLIDE_LEFT);
+            }
+        }
+    }
+
+    // Replaces the Salah screen with the completion screen.
+    function showCompletion(durationSec as Number) as Void {
+        WatchUi.switchToView(new CompletionView(durationSec), new CompletionDelegate(), WatchUi.SLIDE_UP);
     }
 }

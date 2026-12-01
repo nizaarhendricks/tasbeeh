@@ -33,4 +33,16 @@ module NumberUtils {
         text = v.toString() + text;
         return negative ? "-" + text : text;
     }
+
+    // Seconds as "m:ss", or "h:mm:ss" from one hour.
+    function formatDuration(seconds as Number) as String {
+        var s = (seconds < 0) ? 0 : seconds;
+        var hours = s / 3600;
+        var minutes = (s % 3600) / 60;
+        var secs = s % 60;
+        if (hours > 0) {
+            return Lang.format("$1$:$2$:$3$", [hours, minutes.format("%02d"), secs.format("%02d")]);
+        }
+        return Lang.format("$1$:$2$", [minutes, secs.format("%02d")]);
+    }
 }

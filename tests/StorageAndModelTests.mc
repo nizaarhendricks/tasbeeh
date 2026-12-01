@@ -44,8 +44,8 @@ function testSchemaInitialisedAndUnknownVersionRejected(logger as Logger) as Boo
 (:test)
 function testCodecRoundTrip(logger as Logger) as Boolean {
     var original = new DhikrSession("abc", Constants.SESSION_QUICK, "subhanallah", 33, 1796000000);
-    original.addCount(20261201);
-    original.addCount(20261202);
+    original.addCount(20261201, -1);
+    original.addCount(20261202, -1);
     original.status = Constants.STATUS_PAUSED;
     original.durationSec = 42;
     var decoded = DhikrSessionCodec.decode(original.toDict()) as DhikrSession;

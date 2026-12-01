@@ -6,6 +6,7 @@ import Toybox.WatchUi;
 // any interrupted session, and saves state on exit.
 class TasbeehApp extends Application.AppBase {
     private var _counting as CountingService? = null;
+    private var _salah as SalahTasbeehService? = null;
 
     function initialize() {
         AppBase.initialize();
@@ -18,7 +19,9 @@ class TasbeehApp extends Application.AppBase {
         if (!store.ensureSchema()) {
             Log.info("Storage schema check failed");
         }
-        _counting = new CountingService(store, clock, SessionRecoveryService.recover(store, clock));
+        var counting = new CountingService(store, clock, SessionRecoveryService.recover(store, clock));
+        _counting = counting;
+        _salah = new SalahTasbeehService(counting);
     }
 
     function onStop(state as Dictionary?) as Void {
@@ -35,6 +38,10 @@ class TasbeehApp extends Application.AppBase {
 
     function getCountingService() as CountingService {
         return _counting as CountingService;
+    }
+
+    function getSalahService() as SalahTasbeehService {
+        return _salah as SalahTasbeehService;
     }
 }
 

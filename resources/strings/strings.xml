@@ -10,7 +10,6 @@
     <string id="MenuSettings">Settings</string>
 
     <!-- Home -->
-    <string id="CaptionResume">Quick Count: $1$</string>
     <string id="CaptionPaused">Paused: $1$</string>
 
     <!-- Counter -->
@@ -30,6 +29,23 @@
     <string id="MenuEnd">End session</string>
     <string id="TargetCustom">Custom...</string>
     <string id="ConfirmReset">Reset counter?</string>
+
+    <!-- Salah Tasbeeh. Transliterations; Arabic text arrives with the Library (Phase 5). -->
+    <string id="PhraseSubhanAllah">SubhanAllah</string>
+    <string id="PhraseAlhamdulillah">Alhamdulillah</string>
+    <string id="PhraseAllahuAkbar">Allahu Akbar</string>
+    <string id="MenuRestartStage">Restart stage</string>
+    <string id="MenuRestartSession">Restart Tasbeeh</string>
+    <string id="ConfirmRestartStage">Restart this stage?</string>
+    <string id="ConfirmRestartSession">Restart from SubhanAllah?</string>
+    <string id="CompleteTitle">TASBEEH COMPLETE</string>
+    <string id="ChipDuration">TIME $1$</string>
+    <string id="CompleteHint">START TO REPEAT</string>
+
+    <!-- One active session (D3) -->
+    <string id="ConflictTitle">In progress</string>
+    <string id="ConflictResume">Resume</string>
+    <string id="ConflictNew">Save, start new</string>
 
     <!-- Custom target -->
     <string id="CustomTargetTitle">Custom target</string>
