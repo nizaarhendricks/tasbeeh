@@ -7,7 +7,7 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 | Module | Phase | Status |
 |---|---|---|
 | Home and navigation | 1 | Complete (simulator verified) |
-| Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Not started |
+| Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Complete (simulator verified) |
 | Salah Tasbeeh 33/33/33 | 3 | Not started |
 | Haptic system and settings | 4 | Not started |
 | Dhikr Library | 5 | Not started |
@@ -25,6 +25,8 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 - **D4 — Retention:** Full session records for 60 days, then compacted into daily aggregates kept at least 24 months (one storage key per month). Aggregates are authoritative for compacted periods. History shows sessions for 60 days, summaries beyond.
 - **D5 — Durability:** The active-session record (small, separate key) is written on every accepted count, so a crash cannot lose a count. Battery impact measured in Phase 9.
 - **D6 — Custom Dhikr (v1):** A named counter with a target, configured through Garmin Connect app settings, with on-watch fallback names. Core use stays fully offline.
+
+- **D7 — Changing the target (added during Phase 2 testing):** Choosing a different target starts a fresh count at 0. The counts so far are saved first as a completed record (D1), so they still appear in statistics. Choosing the current target again changes nothing.
 
 ## Corrections to the PDF specification
 

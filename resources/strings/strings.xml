@@ -9,6 +9,33 @@
     <string id="MenuHistory">History</string>
     <string id="MenuSettings">Settings</string>
 
+    <!-- Home -->
+    <string id="CaptionResume">Quick Count: $1$</string>
+    <string id="CaptionPaused">Paused: $1$</string>
+
+    <!-- Counter -->
+    <string id="PausedTitle">PAUSED</string>
+    <string id="NoTarget">No target</string>
+    <string id="OfLabel">of</string>
+    <string id="ChipRemaining">$1$ REMAINING</string>
+    <string id="ChipReached">TARGET REACHED</string>
+    <string id="ChipBeyond">+$1$ BEYOND</string>
+    <string id="ChipNotSaved">NOT SAVED</string>
+
+    <!-- Counter menu -->
+    <string id="MenuPause">Pause</string>
+    <string id="MenuResume">Resume</string>
+    <string id="MenuTarget">Target</string>
+    <string id="MenuReset">Reset</string>
+    <string id="MenuEnd">End session</string>
+    <string id="TargetCustom">Custom...</string>
+    <string id="ConfirmReset">Reset counter?</string>
+
+    <!-- Custom target -->
+    <string id="CustomTargetTitle">Custom target</string>
+    <string id="CustomTargetHint">UP/DOWN change, START next</string>
+    <string id="InvalidTarget">Target must be at least 1</string>
+
     <!-- Development scaffolding only: shown for modules not yet built. Removed by Phase 8. -->
     <string id="PendingMessage">Coming in Phase $1$</string>
     <string id="BackHint">BACK to return</string>

@@ -19,4 +19,18 @@ module NumberUtils {
     function minOf(a as Number, b as Number) as Number {
         return (a < b) ? a : b;
     }
+
+    // 1234567 -> "1,234,567". For text fonts only: Garmin number fonts may
+    // lack the comma glyph, so the big counter shows plain digits.
+    function formatThousands(value as Number) as String {
+        var negative = value < 0;
+        var v = value.abs();
+        var text = "";
+        while (v >= 1000) {
+            text = "," + (v % 1000).format("%03d") + text;
+            v = v / 1000;
+        }
+        text = v.toString() + text;
+        return negative ? "-" + text : text;
+    }
 }
