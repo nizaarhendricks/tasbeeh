@@ -60,6 +60,10 @@ Services are created once in `TasbeehApp.onStart` and reached through `getApp()`
 | BACK | Exit app | Leave; session kept for resuming |
 | LIGHT | Not available to apps | — |
 
+## Visual design reference
+
+`docs/design/quick-count-reference.png` is the approved counter design (Phase 2). Implemented: dome icon (single-colour bitmap, no dithering), ruled gold title, count, "of N" goal line, status chip. Pending: Dhikr name pill (Phase 5); heavier custom number font considered in Phase 8 if the system font proves too light on the watch.
+
 ## Rendering
 
 - Layout is computed from `dc` dimensions at runtime (`LayoutMetrics`); positions are percentages.

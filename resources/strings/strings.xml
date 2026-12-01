@@ -16,11 +16,11 @@
     <!-- Counter -->
     <string id="PausedTitle">PAUSED</string>
     <string id="NoTarget">No target</string>
-    <string id="OfTarget">of $1$</string>
-    <string id="ToGo">$1$ to go</string>
-    <string id="TargetReached">Target reached</string>
-    <string id="BeyondTarget">+$1$ beyond</string>
-    <string id="NotSaved">Not saved</string>
+    <string id="OfLabel">of</string>
+    <string id="ChipRemaining">$1$ REMAINING</string>
+    <string id="ChipReached">TARGET REACHED</string>
+    <string id="ChipBeyond">+$1$ BEYOND</string>
+    <string id="ChipNotSaved">NOT SAVED</string>
 
     <!-- Counter menu -->
     <string id="MenuPause">Pause</string>

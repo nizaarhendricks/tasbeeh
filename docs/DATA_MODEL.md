@@ -34,7 +34,7 @@ Schema version **1** (Phase 2). Storage: `Toybox.Application.Storage` via `Stora
 | `du` | Number | Seconds spent visible and running |
 | `dy` | Dictionary | Per-day counts: local date `YYYYMMDD` → count (D2) |
 
-Completed records add `en` (end time, epoch seconds) and `why` (1 ended, 2 reset).
+Completed records add `en` (end time, epoch seconds) and `why` (1 ended, 2 reset, 3 target changed).
 
 ## Write ordering and recovery
 

@@ -7,8 +7,10 @@
 - CountingService: single active session (D3), per-day buckets (D2), undo, pause, limits, duration of visible running time.
 - Persistence: active session saved on every count (D5); completed sessions in monthly chunks of 16; schema version 1.
 - Recovery: interrupted session restored exactly; finalised-but-not-cleared sessions de-duplicated; unreadable data quarantined.
+- Changing the target starts a fresh count; previous counts saved to history (D7).
+- Counter redesigned to the approved reference (docs/design/quick-count-reference.png): gold dome icon, ruled gold title, "of 33" goal line, status chip (N REMAINING / TARGET REACHED / +N BEYOND / NOT SAVED). Dhikr name pill follows in Phase 5.
 - Home shows "Quick Count: N" / "Paused: N" when a session can be resumed.
-- 30 new unit tests (38 total) with in-memory storage and a controllable clock.
+- 33 new unit tests (41 total) with in-memory storage and a controllable clock.
 
 ## 0.1.0 — unreleased (Phase 1: foundation)
 - Project created for fēnix 6 Pro, Connect IQ SDK 9.3.0, min API 3.2.0.

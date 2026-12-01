@@ -1,3 +1,5 @@
 <drawables>
     <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+    <!-- Single palette colour (gold) with hard transparency, so it renders crisply on MIP. -->
+    <bitmap id="DomeIcon" filename="dome_icon.png"/>
 </drawables>

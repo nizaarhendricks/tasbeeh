@@ -27,6 +27,7 @@ module Constants {
     // Why a session record was closed.
     const END_ENDED = 1;
     const END_RESET = 2;
+    const END_TARGET_CHANGED = 3;
 
     // Quick Count target choices; 0 means no target.
     function targetPresets() as Array<Number> {

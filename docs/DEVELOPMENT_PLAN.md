@@ -8,8 +8,8 @@ Workflow per phase: Claude writes the code and docs → you build and test local
 |---|---|---|---|
 | 0 | Environment and requirements | Environment confirmed, decisions approved | Complete |
 | 1 | Foundation: project, navigation, theme, Home | Compiles, launches, navigation works, tests pass | Complete (simulator) |
-| 2 | Quick Count, CountingService, persistence, recovery | Counter tests pass, survives app close | In progress — on branch `phase-2-quick-count`, awaiting build |
-| 3 | Salah Tasbeeh | 99-count, cross-stage undo, one completion record | |
+| 2 | Quick Count, CountingService, persistence, recovery | Counter tests pass, survives app close | Complete (simulator) |
+| 3 | Salah Tasbeeh | 99-count, cross-stage undo, one completion record | Next — awaiting approval |
 | 4 | Haptics | Correct events, silent mode, settings persist, physical test | |
 | 5 | Dhikr Library | Verified entries, Arabic or fallback | |
 | 6 | Statistics and history | Totals reconcile, boundaries correct | |

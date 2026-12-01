@@ -269,3 +269,44 @@ function testDurationCountsOnlyVisibleRunningTime(logger as Logger) as Boolean {
     Test.assertEqual(session.durationSec, 17);
     return true;
 }
+
+(:test)
+function testChangingTargetStartsFreshCountAndKeepsHistory(logger as Logger) as Boolean {
+    var f = new CountingFixture();
+    f.service.setTarget(100);
+    f.incrementTimes(110);
+    Test.assertEqual(f.service.setTarget(33), true);
+    Test.assertEqual(f.service.getCount(), 0);
+    Test.assertEqual(f.service.getTarget(), 33);
+    var records = f.completed();
+    Test.assertEqual(records.size(), 1);
+    Test.assertEqual(records[0]["c"], 110);
+    Test.assertEqual(records[0]["tg"], 100);
+    Test.assertEqual(records[0]["why"], Constants.END_TARGET_CHANGED);
+    Test.assertEqual(f.storedActive() == null, true);
+    return true;
+}
+
+(:test)
+function testChoosingSameTargetKeepsCount(logger as Logger) as Boolean {
+    var f = new CountingFixture();
+    f.service.setTarget(33);
+    f.incrementTimes(10);
+    Test.assertEqual(f.service.setTarget(33), true);
+    Test.assertEqual(f.service.getCount(), 10);
+    Test.assertEqual(f.completed().size(), 0);
+    return true;
+}
+
+(:test)
+function testTargetChangeFailureKeepsSession(logger as Logger) as Boolean {
+    var f = new CountingFixture();
+    f.service.setTarget(100);
+    f.incrementTimes(12);
+    f.backend.failWrites = true;
+    Test.assertEqual(f.service.setTarget(33), false);
+    Test.assertEqual(f.service.getCount(), 12);
+    Test.assertEqual(f.service.getTarget(), 100);
+    Test.assertEqual(f.service.isSaveFailing(), true);
+    return true;
+}

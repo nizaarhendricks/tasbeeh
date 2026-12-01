@@ -7,6 +7,8 @@
 | Storage limit documentation conflicts | Retention capacity uncertain | Designed to 8 KB per value / 128 KB total; D4 two-tier retention |
 | Vibration duty cycle may be ignored by hardware | Patterns may differ only by rhythm | Rhythm-based patterns; physical test (Phase 4) |
 | LIGHT button not available to apps | Four buttons plus hold-UP | Documented input model |
+| Dhikr name pill not shown on the counter | Quick Count has no Dhikr attached yet | Phase 5 (Library) |
+| One dome icon size | Drawn at 28x26 on every device | Per-resolution icons in Phase 9 |
 | DOWN does nothing on the counter | By design until the statistics shortcut exists | Phase 6 |
 | No haptics yet | Counting is silent | Phase 4 |
 | Quick Count always starts with no target | Last-used target not remembered | Settings, Phase 4 |

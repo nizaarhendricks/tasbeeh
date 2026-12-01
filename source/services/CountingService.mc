@@ -20,8 +20,9 @@ module CountResult {
 // the active key; if the app dies between those two writes, recovery sees the
 // record and does not finalise the session again.
 //
-// Statistics rule (D1): undo removes a count; reset and end keep everything
-// recited so far as a completed record.
+// Statistics rule (D1): undo removes a count; reset, end and changing the
+// target keep everything recited so far as a completed record.
+// Changing the target starts a fresh count (D7).
 class CountingService {
     private var _store as StorageManager;
     private var _clock as Clock;
@@ -205,16 +206,25 @@ class CountingService {
         }
     }
 
-    // 0 clears the target. Returns false for values outside 0..MAX_TARGET.
+    // Sets a new target (0 = none) and starts a fresh count (D7). Counts so
+    // far are saved as a completed record first. Choosing the current target
+    // again changes nothing. Returns false for values outside 0..MAX_TARGET,
+    // or if saving the previous counts failed (the session is then unchanged).
     function setTarget(newTarget as Number) as Boolean {
         var s = _session;
         if (s == null || newTarget < 0 || newTarget > Constants.MAX_TARGET) {
             return false;
         }
-        s.target = newTarget;
-        s.updatedSec = _clock.nowSeconds();
-        persist();
-        return true;
+        if (newTarget == s.target) {
+            return true;
+        }
+        if (s.count == 0) {
+            s.target = newTarget;
+            s.updatedSec = _clock.nowSeconds();
+            persist();
+            return true;
+        }
+        return restartWith(newTarget, Constants.END_TARGET_CHANGED);
     }
 
     // Saves the counts so far as a completed record and starts a fresh
@@ -228,13 +238,7 @@ class CountingService {
         if (s.count == 0) {
             return true;
         }
-        if (!finalize(Constants.END_RESET)) {
-            return false;
-        }
-        var now = _clock.nowSeconds();
-        _session = new DhikrSession(newId(now), s.kind, s.dhikrId, s.target, now);
-        _activeSince = _visible ? now : null;
-        return true;
+        return restartWith(s.target, Constants.END_RESET);
     }
 
     // Saves the session as a completed record and closes it. Returns false if
@@ -256,6 +260,19 @@ class CountingService {
     }
 
     // ---- Internals --------------------------------------------------------
+
+    // Saves the current session as a completed record, then opens a fresh one
+    // with the same kind and Dhikr and the given target.
+    private function restartWith(target as Number, reason as Number) as Boolean {
+        var s = _session as DhikrSession;
+        if (!finalize(reason)) {
+            return false;
+        }
+        var now = _clock.nowSeconds();
+        _session = new DhikrSession(newId(now), s.kind, s.dhikrId, target, now);
+        _activeSince = _visible ? now : null;
+        return true;
+    }
 
     private function finalize(reason as Number) as Boolean {
         var s = _session as DhikrSession;

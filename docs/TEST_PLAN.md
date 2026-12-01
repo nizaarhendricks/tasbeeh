@@ -18,12 +18,12 @@ Unit tests use `Toybox.Test` (`(:test)` functions in `tests/`), run in the simul
 
 ## Phase 2
 
-Unit tests (30 new, 38 total) use `MemoryStorageBackend` and `TestClock` (`tests/TestDoubles.mc`), so they never touch the simulator's real storage.
+Unit tests (33 new, 41 total) use `MemoryStorageBackend` and `TestClock` (`tests/TestDoubles.mc`), so they never touch the simulator's real storage.
 
 | Area | Tests |
 |---|---|
 | Counter | Increment from 0; target reached exactly at 33 then continues; to 100; undo; undo at 0; pause blocks count and undo; resume; custom target validation; count limit |
-| Sessions | Reset keeps counts as a record and keeps target; end saves exactly one record; empty session discarded |
+| Sessions | Reset keeps counts as a record and keeps target; end saves exactly one record; empty session discarded; changing target starts a fresh count and records the previous one (D7); same target keeps count; failed target change keeps session |
 | Persistence | Active saved on every count and undo; undo to 0 leaves nothing to recover; save failure reported then cleared; end-session failure keeps session |
 | Recovery | Exact count, target and pause restored after a crash; finalised session not duplicated; unreadable value quarantined |
 | Dates | Midnight splits buckets; undo takes the latest day first |
@@ -36,9 +36,9 @@ Manual simulator checks:
 
 | ID | Check |
 |---|---|
-| P2-M1 | Quick Count opens with 0, "No target", faint ring |
+| P2-M1 | Quick Count opens with dome, ruled title, 0, "NO TARGET", track-only ring |
 | P2-M2 | START counts; UP undoes; count never goes below 0 |
-| P2-M3 | Target 33: ring fills; at 33 "Target reached"; 34 shows "+1 beyond" |
+| P2-M3 | Target 33: ring fills; chip "N REMAINING"; at 33 chip "TARGET REACHED"; 34 "+1 BEYOND"; new target restarts at 0 (D7) |
 | P2-M4 | Custom target: enter 00250, confirm; shows "of 250" |
 | P2-M5 | Pause: title PAUSED, dimmed; START resumes |
 | P2-M6 | Reset: confirmation; count 0, target kept |
