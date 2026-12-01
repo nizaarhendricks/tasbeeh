@@ -8,7 +8,7 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 |---|---|---|
 | Home and navigation | 1 | Complete (simulator verified) |
 | Quick Count (increment, undo, pause, targets, reset, persistence, recovery) | 2 | Complete (simulator verified) |
-| Salah Tasbeeh 33/33/33 | 3 | Not started |
+| Salah Tasbeeh 33/33/33 | 3 | Complete (simulator verified) |
 | Haptic system and settings | 4 | Not started |
 | Dhikr Library | 5 | Not started |
 | Statistics and history | 6 | Not started |
@@ -27,6 +27,8 @@ Sources: *Garmin Tasbeeh & Dhikr Full Specification* (PDF, v1.0, 30 Nov 2026) an
 - **D6 — Custom Dhikr (v1):** A named counter with a target, configured through Garmin Connect app settings, with on-watch fallback names. Core use stays fully offline.
 
 - **D7 — Changing the target (added during Phase 2 testing):** Choosing a different target starts a fresh count at 0. The counts so far are saved first as a completed record (D1), so they still appear in statistics. Choosing the current target again changes nothing.
+
+- **D9 — Stage change on screen (Phase 3 testing):** No "stage complete" message. A finished stage is shown by the pill switching to the next phrase and the stage dot filling in; Phase 4 adds the stage vibration. This meets the specification's "subtle visual state".
 
 ## Corrections to the PDF specification
 

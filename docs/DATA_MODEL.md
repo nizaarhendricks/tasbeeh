@@ -1,6 +1,6 @@
 # Data model
 
-Schema version **1** (Phase 2). Storage: `Toybox.Application.Storage` via `StorageBackend`, all access through `StorageManager`.
+Schema version **1** (Phase 2; Phase 3 added optional fields `po` and `ph`, read compatibly, so no version change). Storage: `Toybox.Application.Storage` via `StorageBackend`, all access through `StorageManager`.
 
 ## Principles
 
@@ -28,13 +28,15 @@ Schema version **1** (Phase 2). Storage: `Toybox.Application.Storage` via `Stora
 | `ki` | Number | Kind: 1 Quick Count, 2 Salah Tasbeeh |
 | `dh` | String | Dhikr id ("" until the library exists, Phase 5) |
 | `tg` | Number | Target, 0 = none, max 99,999 |
-| `c` | Number | Total count (informational; recomputed from `dy` on load) |
+| `c` | Number | Recitations (informational; recomputed from `dy` on load) |
+| `po` | Number | Position: what the counter shows. Equals `c` for Quick Count; Salah 0–99, may be less than `c` after "restart stage" (D1). Missing in 0.2.0 data: derived as `c` |
+| `ph` | Array | Salah only: recitations per phrase [SubhanAllah, Alhamdulillah, Allahu Akbar]; must sum to `c`. Empty for Quick Count |
 | `st` | Number | 0 running, 1 paused |
 | `ss`, `us` | Number | Start and last-update time (epoch seconds) |
 | `du` | Number | Seconds spent visible and running |
 | `dy` | Dictionary | Per-day counts: local date `YYYYMMDD` → count (D2) |
 
-Completed records add `en` (end time, epoch seconds) and `why` (1 ended, 2 reset, 3 target changed).
+Completed records add `en` (end time, epoch seconds) and `why` (1 ended, 2 reset, 3 target changed, 4 completed). A finished Salah Tasbeeh is a record with `ki` = 2, `why` = 4 and `po` = 99.
 
 ## Write ordering and recovery
 

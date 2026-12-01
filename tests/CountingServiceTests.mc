@@ -85,6 +85,7 @@ function testCountLimitStopsAtMaximum(logger as Logger) as Boolean {
     var f = new CountingFixture();
     var session = f.service.getSession() as DhikrSession;
     session.count = Constants.MAX_COUNT - 1;
+    session.position = Constants.MAX_COUNT - 1;
     session.days[f.clock.dateKey] = Constants.MAX_COUNT - 1;
     Test.assertEqual(f.service.increment(), CountResult.OK);
     Test.assertEqual(f.service.increment(), CountResult.LIMIT);

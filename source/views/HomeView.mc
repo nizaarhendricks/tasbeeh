@@ -51,8 +51,9 @@ class HomeView extends WatchUi.View {
         _resumeLabel = "";
         var session = getApp().getCountingService().getSession();
         if (session != null && session.count > 0) {
-            var format = Res.str(session.isPaused() ? Rez.Strings.CaptionPaused : Rez.Strings.CaptionResume);
-            _resumeLabel = Lang.format(format, [NumberUtils.formatThousands(session.count)]);
+            _resumeLabel = session.isPaused()
+                ? Lang.format(Res.str(Rez.Strings.CaptionPaused), [CounterMenus.progressText(session)])
+                : CounterMenus.sessionSummary(session);
         }
     }
 

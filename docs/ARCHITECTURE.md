@@ -49,6 +49,19 @@
 
 Services are created once in `TasbeehApp.onStart` and reached through `getApp()`. Views read state; delegates call service methods; only services write to storage.
 
+## Phase 3 files
+
+| File | Purpose |
+|---|---|
+| `services/SalahTasbeehService.mc` | 33/33/33 rules: stage derived from position, cross-stage undo, restart stage/session, completion |
+| `ui/CounterRenderer.mc` | Shared drawing for counter screens: ring, header, pill, count, goal, chip, stage dots |
+| `views/SalahTasbeehView.mc`, `views/CompletionView.mc` | Salah screen and completion screen |
+| `delegates/SalahTasbeehDelegate.mc` | Salah input, Salah menu, restart confirmations, completion input |
+| `delegates/SessionConflictDelegate.mc` | D3 prompt: resume the open session or save it and start the other |
+| `tests/SalahTasbeehTests.mc` | Sequence, undo, restarts, recovery, completion record, codec |
+
+The Salah stage is never stored: it is computed from the session position (0–32, 33–65, 66–98; 99 = complete), so stage and count cannot disagree. Navigator.openCounter is the single entry to either counter and applies D3.
+
 ## Input model (fēnix 6 Pro)
 
 | Button | Home | Counters (Phase 2+) |

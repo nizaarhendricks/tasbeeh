@@ -1,15 +1,23 @@
 import Toybox.Lang;
 
-// One counting session. Counts are kept in per-day buckets keyed by local date
-// (decision D2), so a session that crosses midnight is split correctly and
-// undo always reverses the most recent day. `count` always equals the sum of
-// the buckets.
+// One counting session.
+//
+//  count     recitations: every accepted press not undone. Kept in per-day
+//            buckets keyed by local date (D2); always the sum of `days`.
+//            This is what statistics use.
+//  position  where the user is in the count or sequence. Equal to `count` for
+//            Quick Count. For Salah Tasbeeh, "restart stage" moves the position
+//            back while the recitations stay counted (D1).
+//  phrases   recitations per phrase for Salah Tasbeeh [SubhanAllah,
+//            Alhamdulillah, Allahu Akbar]; empty for Quick Count.
 class DhikrSession {
     var id as String;
     var kind as Number;
     var dhikrId as String;
     var target as Number;
     var count as Number = 0;
+    var position as Number = 0;
+    var phrases as Array<Number>;
     var status as Number = Constants.STATUS_RUNNING;
     var startSec as Number;
     var updatedSec as Number;
@@ -24,23 +32,34 @@ class DhikrSession {
         startSec = startedAt;
         updatedSec = startedAt;
         days = {} as Dictionary<Number, Number>;
+        phrases = (newKind == Constants.SESSION_SALAH) ? [0, 0, 0] as Array<Number> : [] as Array<Number>;
     }
 
     function isPaused() as Boolean {
         return status == Constants.STATUS_PAUSED;
     }
 
-    function addCount(dateKey as Number) as Void {
+    // One accepted press. `phrase` is the Salah phrase index, or -1 for none.
+    function addCount(dateKey as Number, phrase as Number) as Void {
         var current = days[dateKey];
         days[dateKey] = (current == null) ? 1 : (current as Number) + 1;
         count += 1;
+        position += 1;
+        if (phrase >= 0 && phrase < phrases.size()) {
+            phrases[phrase] += 1;
+        }
     }
 
-    // Removes one count from the most recent day that has counts.
-    function removeCount() as Boolean {
+    // Undoes one press: steps the position back and removes one recitation
+    // from the most recent day. `phrase` is the phrase that press belonged to.
+    function removeCount(phrase as Number) as Boolean {
         var latest = latestDayWithCounts();
-        if (count <= 0 || latest == null) {
+        if (position <= 0 || count <= 0 || latest == null) {
             return false;
+        }
+        position -= 1;
+        if (phrase >= 0 && phrase < phrases.size() && phrases[phrase] > 0) {
+            phrases[phrase] -= 1;
         }
         var remaining = (days[latest] as Number) - 1;
         if (remaining > 0) {
@@ -50,6 +69,11 @@ class DhikrSession {
         }
         count -= 1;
         return true;
+    }
+
+    // Moves the position back without removing recitations (restart stage).
+    function rewind(steps as Number) as Void {
+        position = NumberUtils.maxOf(0, position - steps);
     }
 
     function latestDayWithCounts() as Number? {
@@ -73,6 +97,8 @@ class DhikrSession {
             "dh" => dhikrId,
             "tg" => target,
             "c"  => count,
+            "po" => position,
+            "ph" => phrases,
             "st" => status,
             "ss" => startSec,
             "us" => updatedSec,
@@ -108,6 +134,8 @@ module DhikrSessionCodec {
         var updatedSec = d["us"];
         var durationSec = d["du"];
         var rawDays = d["dy"];
+        var rawPosition = d["po"];
+        var rawPhrases = d["ph"];
 
         if (!(id instanceof String) || (id as String).length() == 0) {
             return null;
@@ -149,6 +177,34 @@ module DhikrSessionCodec {
         var session = new DhikrSession(id as String, kind as Number, dhikrId as String, target as Number, startSec as Number);
         // The day buckets are authoritative; the stored total is derived from them.
         session.count = sum;
+
+        if (kind == Constants.SESSION_SALAH) {
+            // Salah: position within 0..99 and no more than the recitations;
+            // phrase tallies must account for every recitation.
+            if (!isNumberIn(rawPosition, 0, Constants.SALAH_TOTAL) || (rawPosition as Number) > sum) {
+                return null;
+            }
+            if (!(rawPhrases instanceof Array) || (rawPhrases as Array).size() != Constants.SALAH_STAGES) {
+                return null;
+            }
+            var phraseSum = 0;
+            for (var p = 0; p < Constants.SALAH_STAGES; p++) {
+                var value = (rawPhrases as Array)[p];
+                if (!isNumberIn(value, 0, Constants.MAX_COUNT)) {
+                    return null;
+                }
+                session.phrases[p] = value as Number;
+                phraseSum += value as Number;
+            }
+            if (phraseSum != sum) {
+                return null;
+            }
+            session.position = rawPosition as Number;
+        } else {
+            // Quick Count: position always equals recitations. Sessions saved
+            // by 0.2.0 have no "po"/"ph" fields; this derives them.
+            session.position = sum;
+        }
         session.status = status as Number;
         session.updatedSec = updatedSec as Number;
         session.durationSec = durationSec as Number;

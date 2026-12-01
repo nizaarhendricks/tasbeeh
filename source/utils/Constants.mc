@@ -2,7 +2,7 @@ import Toybox.Lang;
 
 module Constants {
     // Keep in step with the version attribute in manifest.xml.
-    const APP_VERSION = "0.2.0";
+    const APP_VERSION = "0.3.0";
 
     // Persistent storage schema. Bump only with a migration (see DATA_MODEL.md).
     const SCHEMA_VERSION = 1;
@@ -28,6 +28,13 @@ module Constants {
     const END_ENDED = 1;
     const END_RESET = 2;
     const END_TARGET_CHANGED = 3;
+    const END_COMPLETED = 4;
+
+    // Salah Tasbeeh: three phrases of 33 (SubhanAllah, Alhamdulillah, Allahu Akbar).
+    const SALAH_STAGES = 3;
+    const SALAH_STAGE_SIZE = 33;
+    const SALAH_TOTAL = 99;
+    const SALAH_DHIKR_ID = "salah";
 
     // Quick Count target choices; 0 means no target.
     function targetPresets() as Array<Number> {

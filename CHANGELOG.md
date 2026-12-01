@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 — unreleased (Phase 3: Salah Tasbeeh)
+- Guided Salah Tasbeeh: SubhanAllah, Alhamdulillah, Allahu Akbar, 33 each, advancing automatically at 33 and 66.
+- Undo crosses back into the previous phrase (0/33 → previous phrase 32/33).
+- Menu: pause/resume, restart stage, restart Tasbeeh (both confirmed), end session.
+- Completion at 99 saves exactly one record and shows a completion screen with duration; START repeats, BACK returns Home.
+- One active session (D3): opening the other counter offers "Resume" or "Save, start new".
+- Sessions now track position separately from recitations, plus per-phrase tallies; Quick Count sessions saved by 0.2.0 load unchanged.
+- Shared CounterRenderer for all counter screens; Dhikr name pill introduced (Salah phrases).
+- 20 new unit tests (61 total).
+- Fix: chip text no longer overflows (icon dropped when space is short); pill dims fully when paused.
+- No "stage complete" chip (D9): the phrase pill and stage dot show the change.
+
 ## 0.2.0 — unreleased (Phase 2: Quick Count)
 - Quick Count screen: large count, progress ring, target lines, paused state, "Not saved" warning.
 - Buttons: START count (or resume), UP undo, hold UP menu, BACK leave (session kept). DOWN reserved for Phase 6.

@@ -126,10 +126,52 @@ class CountingFixture {
     }
 }
 
+// A Salah Tasbeeh session with in-memory storage.
+class SalahFixture {
+    var backend as MemoryStorageBackend;
+    var clock as TestClock;
+    var store as StorageManager;
+    var counting as CountingService;
+    var salah as SalahTasbeehService;
+
+    function initialize() {
+        backend = new MemoryStorageBackend();
+        clock = new TestClock();
+        store = new StorageManager(backend);
+        counting = new CountingService(store, clock, null);
+        salah = new SalahTasbeehService(counting);
+        salah.start();
+        counting.onViewShown();
+    }
+
+    // Returns the result of the last press.
+    function press(times as Number) as Number {
+        var result = CountResult.OK;
+        for (var i = 0; i < times; i++) {
+            result = salah.increment();
+        }
+        return result;
+    }
+
+    function reopen() as Void {
+        store = new StorageManager(backend);
+        counting = new CountingService(store, clock, SessionRecoveryService.recover(store, clock));
+        salah = new SalahTasbeehService(counting);
+    }
+
+    function completed() as Array<Dictionary> {
+        return store.loadCompleted(clock.dateKey / 100);
+    }
+
+    function session() as DhikrSession {
+        return counting.getSession() as DhikrSession;
+    }
+}
+
 module TestData {
     function sampleRecord(id as String) as Dictionary {
         var session = new DhikrSession(id, Constants.SESSION_QUICK, "", 33, 1796000000);
-        session.addCount(20261201);
+        session.addCount(20261201, -1);
         return session.toRecord(1796000100, Constants.END_ENDED);
     }
 }
